@@ -1,0 +1,2228 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,top=1.02in,bottom=1.08in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{174969}
+\definecolor{pathcolor}{HTML}{155E75}
+\definecolor{touch}{HTML}{A34812}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The Kertész line for the square-lattice random-cluster model with 1 < q ≤ 4},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfkeywords={random-cluster model, Kertész line, Potts model, near-critical percolation}}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{7pt}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pc}{p_{\mathrm c}}
+\newcommand{\HK}{H_{\mathrm K}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\bP}{\mathcal P}
+\newcommand{\bW}{\mathcal W}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\preprintdoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\title{The Kertész line for the square-lattice\\random-cluster model with $1<q\le4$}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{abstract}
+For each fixed real $1<q\le4$, the field threshold for percolation of
+ordinary bonds in the square-lattice random-cluster model satisfies
+$\HK(p)\asymp [L^2\pi(L)]^{-1}$ as $p\uparrow\pc(q)$.
+Here $L$ is the zero-field crossing length, $\pi$ is the critical
+one-arm probability and the ghost-bond parameter is $1-e^{-t}$.
+For FK-Ising this gives $\HK(p)\asymp(\pc-p)^{15/8}$.
+On the Ising line we prove uniform crossing bounds and nonpercolation,
+with power bounds for the onset of percolation above it.
+At small multiples of the threshold scale, connections decay
+exponentially on scale $L$. At large multiples, the density of the
+infinite ordinary cluster is comparable to $\pi(s)$, where $s$ is
+the first radius with $ts^2\pi(s)\ge1$. We prove the two bounds by
+controlling a centered cluster-label sum above the thermal length
+and the response of ordinary circuits to the field below it.
+\end{abstract}
+
+\section{The field for ordinary percolation}\label{sec:introduction}
+
+A field $t$ changes the weight of a free cluster of $b$ sites from
+$q$ to $e^{tb}+q-1$, up to a common factor. A large cluster therefore
+responds to a field of order the reciprocal of its volume.
+For percolation the question is whether the field joins such clusters
+by ordinary open bonds. Connections through the ghost vertex do not
+help a path across the lattice.
+
+Fix $1<q\le4$ on the nearest-neighbor square lattice. Write
+$|x|=\|x\|_\infty$, $B_r(x)=\{y\in\Z^2:|x-y|\le r\}$ and
+$B_r=B_r(0)$. We round primal radii down and take internal vertex
+boundaries. For the zero-field full-plane law $\phi_p$ set
+\[
+ \pc=\frac{\sqrt q}{1+\sqrt q},\qquad
+ \pi(r)=\phi_{\pc}(0\conn\partial B_r),\qquad
+ \pi(0)=1,\qquad w(r)=r^2\pi(r).
+\]
+For $p<\pc$ and a fixed sufficiently small $\delta>0$, define the
+\emph{thermal length}
+\[
+ L=L_\delta(p)=\min\{r\in\mathbb N:r\ge1,\ \phi_p(\mathcal C_r)<\delta\}.
+\]
+Here $\mathcal C_r$ is a left-to-right crossing using only bonds of $B_r$.
+Set $L_\delta(\pc)=\infty$. For $p<\pc$ close to $\pc$ the expected number of sites in $B_L$
+having an arm of length $L$ in the plane is comparable to $w(L)$ by
+one-arm stability. Throughout, $\asymp$ denotes bounds on the ratio by
+two positive constants.
+
+In a finite box give ordinary bonds parameter $p$ and join each site
+to a common ghost $g$ by a bond of parameter $1-e^{-t}$. Each open
+component disjoint from $g$ has weight $q$. Write $\mu^0_{p,t}$ and
+$\mu^1_{p,t}$ for the limits with free boundary and with the boundary
+wired to $g$, respectively. A site is \emph{marked} if it is connected
+to $g$ in the augmented graph. Apart from marks and dual events, all
+paths, crossings, circuits and connections in this paper use ordinary
+open bonds with their original endpoints. Set
+\[
+ \theta^i(p,t)=\mu^i_{p,t}(0\conn\infty),\qquad
+ \HK(p)=\inf\{t\ge0:\theta^0(p,t)>0\}.
+\]
+
+\begin{theorem}\label{thm:main}
+For each fixed $1<q\le4$ and each sufficiently small fixed $\delta>0$,
+there are $p_0<\pc$ and $0<c<C<\infty$ such that, for $p_0<p<\pc$,
+\begin{equation}\label{eq:main}
+                c\le \HK(p)\,L^2\pi(L)\le C .
+\end{equation}
+The wired threshold is the same. In both laws ordinary arms decay
+exponentially on scale $L$ for $0\le t\le c/w(L)$. For $t\ge C/w(L)$
+there is almost surely a unique infinite ordinary cluster.
+\end{theorem}
+
+In particular $\pc=2/3$ at $q=4$. The equivalent form
+$\HK(p)L\sqrt{\chi(p)}\asymp1$, with
+$\chi(p)=\sum_x\phi_p(0\conn x)$, follows from
+$\chi(p)\asymp L^2\pi(L)^2$ by \cite[Theorems 1.3 and 1.11, (1.26)]{DM}
+and the fixed-ratio comparison in Section~\ref{sec:zero}.
+The exclusion of $q=1$ is necessary. There the ordinary marginal is
+independent of the field.
+
+\subsection{Connection probabilities on the two sides}
+
+For $t>0$ write
+\[
+ s(t)=\min\{r\in\mathbb N:r\ge1,\ t w(r)\ge1\},\qquad s(0)=\infty .
+\]
+This is the \emph{magnetic length} at critical temperature. To state
+one- and two-point estimates together, take $n=|x|\ge1$ and let
+\[
+ F_1(n)=\mu^i_{p,t}(0\conn\partial B_n),\qquad
+ F_2(x)=\mu^i_{p,t}(0\conn x).
+\]
+We suppress the arguments when writing $F_j$. In particular $F_2$
+includes connections in the infinite cluster.
+
+\begin{theorem}\label{thm:profiles}
+With the constants of Theorem~\ref{thm:main}, for $i=0,1$ and $j=1,2$
+the following estimates hold uniformly in $n,x,p,t$ in the indicated
+ranges.
+\begin{enumerate}
+\item For $p_0<p<\pc$ and $0\le t\le c/w(L)$,
+\[
+ c_1\pi(n\wedge L)^j e^{-C_1 n/L}
+ \ \le\ F_j\ \le\
+ C_1\pi(n\wedge L)^j e^{-c_1 n/L}.
+\]
+\item For $p_0<p<\pc$ and $t\ge C/w(L)$, or for $p=\pc$ and any $t>0$,
+\[
+ F_j\asymp\pi(n\wedge s(t))^j,\qquad
+ \theta^i(p,t)\asymp\pi(s(t)).
+\]
+In this range the probability of a dual-open path from a fixed dual
+vertex to distance $n$ is at most $C_1e^{-c_1 n/s(t)}$.
+\end{enumerate}
+Here $c_1,C_1>0$ may depend on $q,\delta$.
+\end{theorem}
+
+The zero-field two-point estimate in part 1 is \cite[(8.6)]{DM}.
+At a fixed sufficiently large multiple of $1/w(L)$ the density is
+of order $\pi(L)$. At $\pc$ it has the order of the ghost connection
+probability in \cite[Theorem~1.10]{DM}, although even an isolated
+vertex can be marked.
+
+\subsection{The Ising line and other specializations}
+
+For $q=2$, Fortunato and Satz \cite[(16)]{FS} measured an exponent
+of $0.534(3)$ for the inverse curve, consistent with $8/15$. Delfino \cite[Section~5]{DG}
+described the corresponding scaling variable for Coniglio--Klein
+droplets. Hansen and Klausen \cite[Conjecture~4.7]{HK} ask for an
+asymptotic equivalent with exponent $15/8$ in the field direction.
+The following gives the two-sided order, leaving the amplitude
+undetermined.
+
+\begin{corollary}\label{cor:ising}
+For $q=2$, as $p\uparrow\pc$,
+$\HK(p)\asymp(\pc-p)^{15/8}$. Equivalently, the critical ordinary-bond
+parameter $p_{\rm K}(t)=\inf\{p:\theta^0(p,t)>0\}$ satisfies
+$\pc-p_{\rm K}(t)\asymp t^{8/15}$ as $t\downarrow0$.
+\end{corollary}
+
+\begin{proof}
+At criticality the wired one-arm probability in a square is of order
+$r^{-1/8}$ by the one-point case of Chelkak, Hongler and Izyurov
+\cite[Theorem~1.2]{CHI}. Indeed, under the Ising coloring with plus
+boundary the mean spin is the probability of reaching the boundary.
+This probability dominates $\pi(r)$ and is bounded above by $C\pi(r)$
+by the buffered comparison in Section~\ref{sec:zero}.
+
+For completeness, put $p=1-e^{-2\beta}$ and $u=\sinh(2\beta)$.
+By the zero-field spin representation and Beffara and Duminil-Copin
+\cite[Theorem~2]{BDI}, the axial inverse decay rate of
+$G(x)=\phi_p(0\conn x)$ for $p<\pc$ is
+$\operatorname{arsinh} v$, where
+$\sqrt{1+v^2}-1=u+u^{-1}-2=(1-u)^2/u$ and $v>0$.
+It is comparable to $\pc-p$ since $u=1$ at criticality and
+$du/dp$ there is finite and positive.
+Reflection and positive association give
+$G(n,k)^2\le G(2n,0)$ by joining the two reflected connections at
+$(n,k)$. Hence
+\[
+ G(n,0)\le\phi_p(0\conn\partial B_n)\le8n\sqrt{G(2n,0)} .
+\]
+The exponential rates agree, so $L\asymp(\pc-p)^{-1}$ by
+\cite[Theorem~1.3]{DM}. Substitution in \eqref{eq:main} gives the
+first assertion. Testing at $\pc-p$ equal to small and large fixed
+multiples of $t^{8/15}$ and using monotonicity gives the second.
+\end{proof}
+
+For Ising we can also control ordinary crossings at the threshold
+itself. A relative buffer of width $\epsilon$ means a neighborhood
+of width $\epsilon$ times the short side on all four sides.
+
+\begin{theorem}\label{thm:rsw}
+Let $q=2$, $1/2<p<\pc$ and $t=\HK(p)$. In any axis-parallel
+rectangle of bounded aspect ratio with a fixed positive relative
+buffer, the probability of an internal ordinary crossing in either
+direction lies in $[b,1-b]$. Here $b>0$ depends only on the aspect
+bound and buffer width, uniformly in $p$, scale and boundary partition
+outside the buffer. In either limiting law, for $j=1,2$,
+\[
+ c_2\pi(n\wedge L)^j(1+n/L)^{-C_2}
+   \le F_j\le C_2\pi(n\wedge L)^j(1+n/L)^{-c_2}
+\]
+with $c_2,C_2>0$ independent of $p,n,x$. In particular,
+$\theta^0(p,t)=\theta^1(p,t)=0$.
+\end{theorem}
+
+By the strict monotonicity and continuity in \cite[Theorem~1.1
+and Corollary~1.2]{HK}, each finite $t>0$ corresponds to a point
+on this curve. Indeed the critical bond parameter is strictly below
+$\pc$ and strictly above the Bernoulli lower bound $1/2$.
+The free and wired field thresholds agree by Section~\ref{sub:boundary}.
+Thus the wired percolation probability along the curve is identically
+zero for planar Ising, including $t=0$ by \cite[Theorem~2]{DST}.
+This gives the planar Ising case of the nonincrease in
+\cite[Conjecture~6.2]{HK}. We do not decide what happens on the
+positive-field threshold for other weights.
+
+\paragraph{A dual form and conditional exponents.}
+Let $p^*>\pc$ satisfy $p^*p=q(1-p^*)(1-p)$.
+Write $\xi$ and $\theta$ for the zero-field correlation length and
+infinite-cluster density. Then $\xi(p^*)\asymp L$ and
+$\theta(p^*)\asymp\pi(L)$ by \cite[proof of Theorem~1.3 and (1.25)]{DM}
+and the fixed-ratio bounds of Section~\ref{sec:zero}. Hence
+\[
+                 \HK(p)\,\xi(p^*)^2\theta(p^*)\asymp1 .
+\]
+Since $p^*-\pc\asymp d=\pc-p$, exponents $\nu,\beta$ for $\xi,\theta$
+above $\pc$ give $\HK(p)=d^{2\nu-\beta+o(1)}$.
+For $1<q<4$ the estimates of Pei \cite[Corollary~10.1]{PT} give,
+conditionally, $\nu=8/[3(8-\kappa)]$ and $\beta=(3\kappa-8)/(12\kappa)$
+with $\kappa=4\pi/\arccos(-\sqrt q/2)$. At $q=3$ this gives
+$2(5/6)-1/9=14/9$. At $q=4$ the exponents in
+\cite[Theorem~1.1]{CH} give $2(2/3)-1/12=5/4$.
+Taking the two more precise four-state estimates of
+\cite[Theorem~1]{WT} and \cite[Theorem~1]{WP} as inputs gives
+\[
+ \begin{aligned}
+ L&\asymp d^{-2/3}(\log(1/d))^{1/2},&
+ \pi(r)&\asymp r^{-1/8}(\log r)^{-1/16},\\
+ \HK(p)&\asymp d^{5/4}(\log(1/d))^{-7/8}. &&
+ \end{aligned}
+\]
+Indeed, $w(L)\asymp L^{15/8}(\log L)^{-1/16}$ and
+$15/16-1/16=7/8$. The thermal variable $|\beta_{\rm P}-\log3|$ of \cite{WT}
+is comparable to $d$ under $p=1-e^{-\beta_{\rm P}}$. Only these specializations
+use the cited preprint estimates.
+
+\subsection{Relation to earlier work}
+
+Kertész \cite{K} studied the geometric transition of droplets in a
+field. Ruiz and Wouts \cite[Theorems 1 and 3]{RW} give the free
+formulation and bounds at the large-field Bernoulli endpoint.
+At the other end of the curve, Hansen and Klausen
+\cite[Theorems 1.1, 1.3 and 1.4, Corollary 1.2]{HK} prove strict
+monotonicity and continuity and give quantitative bounds for the
+wired threshold. In the plane $q_c(p,0)=(p/(1-p))^2$, so their
+upper bound is of order $\sqrt{\pc-p}$ for fixed $q>1$. The argument
+of their inverse function is proportional to $\sqrt{q/q_c(p,0)-1}$
+and that function is linear to first order at zero. We compare fields
+through the ghost-bond parameter, asymptotic to $t$ here. Their
+nonpercolation test allows a ghost-bond parameter of order $k^{-2}$
+at a successful annulus test of radius $k$. For $k\asymp L$ the field
+in our lower bound is larger by the diverging factor $1/\pi(L)$.
+
+
+For the wired three-dimensional Ising model, Xu
+\cite[Theorem~1.1]{XL} obtained a lower bound and exponential decay,
+and subsequently \cite[Theorem~2.1]{XM} obtained the matching upper
+bound, using the three-dimensional inputs specified there.
+The field scale there is $(N^3\sqrt{A_N})^{-1}$, where $N$ measures
+the first loss of two-point stability and $A_N$ is a critical
+two-point average.
+
+For two and three states Pei \cite[Theorem~1]{Pei} studies correlation
+decay at critical temperature. We use the exploration of crossing
+clusters in \cite[Lemma~8]{Pei}. Section~8 there explains the difficulty
+with extending the cluster-chain argument to four states. Our earlier
+work \cite[Section~7]{WP} treats the four-state magnetic correlation
+length at $p=\pc$. Its $L$ corresponds to $s(t)$ here.
+
+We adapt the circuit argument of \cite[Section~7.2 and (M7)--(M15)]{WP},
+including the free annulus construction. Decreasing $p$ increases
+circuit failure, so the upper bound on failure at $\pc$ does not
+transfer by monotonicity. We establish uniformity below the thermal
+length using the planar zero-field estimates in Section~\ref{sec:zero}.
+For real weights the field tilt uses one Bernoulli label per cluster
+as in \cite[Section~8]{GG}. We use positive association only for the
+bonds. Monotonicity of the label law can fail on finite graphs
+for $1<q<2$ by \cite[Theorem~8.1]{GG}.
+
+\subsection{Two choices of scale}
+
+For small fields we work \emph{above} the thermal length, at $N=ML$
+with $M$ large. A centered moment bound gives a local change of measure
+uniformly for $p\le\pc$, even at this scale. Spatial averaging retains
+a full one-arm factor at each endpoint (Sections~\ref{sec:tilt}
+and~\ref{sec:small}).
+
+For large fields we work \emph{below} the thermal length. At field
+$1/w(s)$ the probability of a dual crossing of an annulus of radius
+$R\le L/100$ is at most $C(s/R)^a$ for $s\ll R$.
+The constants must be independent of $R/s$. We use volume estimates
+for crossing clusters (Section~\ref{sec:volume}) to compare the effect
+of closing a box with the response to the field
+(Sections~\ref{sec:screen} and~\ref{sec:gain}). An exploration sums these
+comparisons (Section~\ref{sec:tree}). At a fixed large ratio $R/s$
+the same path estimate as on the small-field side now applies to
+dual paths. The resulting scarcity of large dual circuits yields the
+infinite-cluster probability (Section~\ref{sec:glue}).
+At the Ising threshold, Section~\ref{sec:ising} uses a comparison of
+spin pinning probabilities to control arbitrary boundary conditions
+uniformly in the field. Corollary~\ref{cor:window} quantifies how
+crossings change as the field moves away from the line.
+
+\section{Zero-field estimates}\label{sec:zero}
+
+Constants denoted by $c,C$ may change between occurrences. They can
+depend on $q$, the fixed crossing threshold and on fixed aspect and buffer
+ratios. A buffer of relative width $\epsilon$ around a rectangle of
+short side $n$ is a neighborhood of width $\epsilon n$ on all four
+sides. We use the dual lattice $\Z^2+(1/2,1/2)$, declaring a dual bond
+open exactly when its primal bond is closed.
+
+Beffara and Duminil-Copin \cite[Theorems 1 and 2]{BD} give
+$\pc=\sqrt q/(1+\sqrt q)$ and exponential decay for each fixed
+$p<\pc$. The wired critical law has no infinite cluster and coincides
+with the free law by Duminil-Copin, Sidoravicius and Tassion
+\cite[Theorems 2 and 3]{DST}. We use the following estimates of
+Duminil-Copin and Manolescu \cite{DM}, citing the numbering of their
+arXiv text. Throughout the zero-field lower and two-sided bounds
+we take $p$ in a fixed left neighborhood of $\pc$, including $\pc$
+where applicable. The critical upper bounds used for the change of
+measure extend to every $0\le p\le\pc$ by monotonicity.
+
+\paragraph{Crossings and stability.}
+By \cite[Definition 1.2 and Theorems 1.3, 1.4 and 2.1]{DM},
+$L\asymp\xi(p)$, where $\xi$ is the zero-field exponential correlation
+length, and
+\[
+       \phi_p(0\conn\partial B_r)\asymp\pi(r)
+                    \qquad (1\le r\le L).
+\]
+In rectangles of fixed aspect ratio with a fixed relative buffer,
+the Russo--Seymour--Welsh (RSW) bounds give a positive lower bound
+for both primal and dual crossing probabilities up to scale $L$,
+uniformly in the boundary partition outside the buffer. The dual
+bound follows by complementation, adjusting the ends by one mesh if
+necessary. We use rectangles whose short side is at most $L$.
+Crossings along the sides of a square annulus, together with transverse
+crossings in the overlaps and positive association, give circuits in
+any fixed-ratio collar with room for the buffers. One may subdivide the
+sides to keep all rectangles within the allowed scale. Half-mesh shifts
+and rounding cost only a fixed fraction of the buffers at large scales.
+
+To check the convention for $L$, critical dual crossings bound
+$\phi_{\pc}(\mathcal C_r)$ away from one, and primal crossings bound
+it away from zero. Finite energy covers bounded radii. Choose $\delta$
+below both bounds. By monotonicity in $p$, exit above $1-\delta$ in
+\cite[Definition 1.2]{DM} is then impossible. Exponential decay makes
+$L$ finite. For each fixed $r$, free finite-volume approximation from
+below and uniqueness at $\pc$ give
+$\phi_p(\mathcal C_r)\to\phi_{\pc}(\mathcal C_r)$ as $p\uparrow\pc$.
+Applying this to each finite list of radii shows $L\to\infty$.
+
+\paragraph{Critical arm sums.}
+The one-arm lower bound in annuli and quasi-multiplicativity
+\cite[Propositions 2.2 and 2.3]{DM} at $\pc$ give
+$\pi(r)/\pi(R)\le C(R/r)^{1/2}$ for $1\le r\le R$.
+Consequently
+\begin{equation}\label{eq:sums}
+\begin{aligned}
+ (r/R)^2 &\le w(r)/w(R)\le C(r/R)^{3/2},\\
+ \sum_{i=0}^R\pi(i)&\le CR\pi(R),\qquad
+ \sum_{x\in B_R}\pi(|x|)^2\le CR^2\pi(R)^2 .
+\end{aligned}
+\end{equation}
+The left inequality uses only that $\pi$ decreases. For the sums,
+use $\sum_{i=1}^R i^{-1/2}\le2\sqrt R$ and $|\partial B_i|=8i$.
+The terms at zero are absorbed since $\pi(R)\ge cR^{-1/2}$.
+In particular $\sum_{x\in B_R}\pi(|x|)\le Cw(R)$ and
+$w(R)\ge cR^{3/2}$. We need no monotonicity of $w$.
+
+\paragraph{Measuring the side instead of the radius.}
+Theorem~\ref{thm:main} also holds if the length is the first integer side $n$
+for which $[0,n]^2$ fails the crossing test. Indeed, fix an admissible
+threshold $\delta_0$. Buffered RSW in the plane gives a lower bound
+$c(\delta_0)>0$ for all $n\le L_{\delta_0}$. For sufficiently small
+$\delta<c(\delta_0)$ the side length lies between $L_{\delta_0}$
+and $2L_\delta$, since the latter even side actually fails.
+Both bounding lengths are comparable to $\xi(p)$, so their values of
+$w$ and all intermediate values are comparable by \eqref{eq:sums}.
+No monotonicity in the side length is involved.
+
+\paragraph{Mixing and connections between boxes.}
+By \cite[Proposition 2.9, (2.6)]{DM}, for $A$ sufficiently large,
+the probability of any event supported in $B_r$ under any zero-field
+boundary condition on $B_{Ar}$ is within a factor two of its plane
+probability. Indeed, the latter is a mixture over boundary conditions.
+This estimate has no restriction $r\le L$. Moreover,
+\cite[Proposition 2.12, (2.8)]{DM} gives, for $p<\pc$,
+\begin{equation}\label{eq:box}
+ \phi_p(B_L(x)\conn B_L(y))\le C\exp(-c|x-y|/L).
+\end{equation}
+The sets on both sides of the connection are entire boxes.
+
+\paragraph{Arms under conditioning.}
+With an arbitrary boundary partition outside a fixed relative buffer,
+the zero-field probability of an arm from the center to radius $r\le L$
+is comparable to $\pi(r)$. For the upper bound, stop at
+$\lfloor r/A\rfloor$, use mixing and \eqref{eq:sums}, and treat
+bounded radii separately. The upper bound alone holds for every $r$
+and $p\le\pc$ by comparison with the critical wired law.
+For the lower bound require a surrounding open circuit strictly in the
+buffer. Select the outermost one from outside. Its interior has wired
+boundary on the circuit, hence dominates the plane law restricted to
+the same interior, by conditioning that law on its exterior. The tested
+arm stops at radius $r$ inside the circuit, so stability gives the
+lower bound. The one-sided selection of circuits is explained in
+Section~\ref{sub:stopping}. At zero field a boundary class pinned to
+$g$ merely loses a constant factor $q$ relative to the same partition
+with no pinning. All these comparisons therefore allow such
+a class.
+
+\Needspace{8\baselineskip}
+\section{A uniform change of measure}\label{sec:tilt}
+
+\subsection{Conditioning and boundary conditions}\label{sub:boundary}
+
+Write $\mu_{D,p,t}^{\zeta}$ for the joint law in a finite vertex set
+$D$, with a partition $\zeta$ of $\partial D\cup\{g\}$, and use $0$
+for the free partition. Thus the product bond weight is multiplied by
+$q^{k}$, with $k$ the number of components disjoint from $g$ after
+identifications. Use superscript $1$ for the partition wiring all boundary
+sites to $g$, and the same indices on expectations. We suppress fixed
+parameters and write $\mu_t$.
+For a bond $e$ with open indicator $\omega_e$ and parameter $p_e$ let $a_e=p_e/(1-p_e)$. Given all other
+bonds its open-to-closed odds are $a_e$ if its endpoints are connected
+and $a_e/q$ otherwise, including the case of a ghost endpoint.
+These increasing odds give the FKG inequality and stochastic
+monotonicity in parameters, fixed bond values and boundary wiring.
+Deterministic closed bonds at $t=0$ may be deleted.
+
+After contracting fixed open bonds and deleting fixed closed ones the
+same rule applies. In particular, the exterior of a box includes bonds
+with just one endpoint in the box and all ghost bonds based outside.
+Fixing this exterior leaves only a partition of the boundary and $g$.
+Enlargement increases the free law and decreases the law wired to
+$g$ on restriction. This gives both limits on cylinder events, and
+cofinality of translated exhaustions gives translation invariance. We prove estimates for
+finitely many separated regions in a finite box containing them and
+then take the limit.
+
+\paragraph{Equality of threshold values.}
+Here is a direct way to compare the free definition of \cite{RW}
+with the wired one of \cite{HK}. Fix $0<p<1$ and a compact interval
+$[a,b]\subset(0,\infty)$ of fields. Write $Z^i_n$ for the partition
+function in $B_n$, and $\mu^i_n$ for the corresponding joint law.
+The two component counts at fixed bond values differ by at most $|\partial B_n|$, so
+$|\log(Z^1_n/Z^0_n)|\le|\partial B_n|\log q$. For $G_x$ the indicator
+that the single bond $xg$ is open, differentiating the product weights gives
+\[
+  \frac{d}{dt}\log\frac{Z^1_n}{Z^0_n}
+   =\frac{1}{1-e^{-t}}\sum_{x\in B_n}
+                    [\mu^1_n(G_x)-\mu^0_n(G_x)] .
+\]
+All summands are nonnegative.
+
+For $e=xy$ an ordinary bond with both endpoints off the boundary,
+\[
+  \mu^1_n(\omega_e)-\mu^0_n(\omega_e)
+    \le C_{a,b,p,q}\sum_{v\in\{x,y\}} [\mu^1_n(G_v)-\mu^0_n(G_v)] .
+\]
+Indeed, couple the two exteriors of the three bonds $xy,xg,yg$ in
+increasing order. They induce ordered partitions of $\{x,y,g\}$.
+Each strict coarsening strictly increases the conditional mean of
+$G_x+G_y$. For a new identification with $g$, test the corresponding
+ghost bond with both other bonds closed. For a merger of two unpinned
+vertices, test $xg$ with $xy$ closed and $yg$ open. The conditional
+odds increase strictly in the indicated configuration, which has
+positive probability. Averaging preserves strictness since the other
+two bonds increase stochastically and the conditional odds are
+increasing in them. Finiteness of the partition set and compactness
+give the uniform inequality.
+
+Sum over interior edges and integrate from $a$ to $b$. The total
+integrated excess is $O(|\partial B_n|)$, whereas each finite-volume
+excess dominates its infinite-volume counterpart by domain
+monotonicity. Translation invariance thus gives equality of all
+ordinary edge means for almost every $t$. By stochastic ordering the
+ordinary laws then coincide. Monotonicity in $t$ gives identical
+thresholds, without requiring equality of the laws at the threshold.
+
+\subsection{Labels and marks}
+
+Given the ordinary bonds, first include the boundary identifications.
+For a class of $b$ sites unpinned to $g$, the all-closed and
+at-least-one-open ghost weights are $q$ and $e^{tb}-1$, after removing
+a common factor. Its marking probability is therefore
+\[
+                     u(tb),\qquad u(v)=\frac{e^v-1}{e^v+q-1}.
+\]
+Marks of different unpinned classes are conditionally independent.
+Indeed, all classes joining $g$ together receive weight one.
+Class sizes count only sites in $D$.
+
+At zero field set $X_x=1$ on the pinned class. On each unpinned
+class assign a single Bernoulli label of mean $1/q$ to all its sites,
+independently across classes. This is the colored random-cluster
+construction of \cite[(8.1)--(8.3)]{GG} with label parameter $1/q$.
+Averaging over the labels gives the following unnormalized density
+of the ordinary bonds at field $t$ relative to zero field:
+\[
+ \mathcal L_t=\E_0\left[\exp\left(t\sum_{x\in D}(X_x-1/q)\right)
+                      \,\middle|\,\text{ordinary bonds}\right].
+\]
+At $v=tb$, the factor for a free class is
+$a(v)=e^{-v/q}(e^v+q-1)/q$ and that for a pinned class is
+$e^{(1-1/q)v}$. Both are at least one by Jensen's inequality.
+Pinning increases the product, as does joining two free classes, since
+\[
+ a(v+v')-a(v)a(v')
+   =\frac{q-1}{q^2}e^{-(v+v')/q}(e^v-1)(e^{v'}-1).
+\]
+
+For $U\subset D$ put $M_U=\sum_{x\in U}\ind_{\{x\conn g\}}$.
+Only the counted sites are restricted to $U$. The mark may use the
+whole augmented graph. For increasing $f$ depending on ordinary bonds,
+\begin{equation}\label{eq:derivative}
+ \frac{d}{dt}\mu_t(f)=\frac{q-1}{q}\Cov_t(f,M_D),\qquad
+ \Cov_t(f,\ind_{\{x\conn g\}})\ge0 .
+\end{equation}
+Indeed, the log derivative of the uncentered free factor is
+$b e^{tb}/(e^{tb}+q-1)=b/q+b(1-1/q)u(tb)$, and for a pinned class
+we replace $u$ by one. Taking the covariance removes the constant.
+The site inequalities follow from FKG. All differentiations are of
+finite sums with geometry and $p$ fixed, with a right derivative at zero.
+
+\subsection{A moment bound at zero field}
+
+The change of measure must remain useful in boxes larger than $L$.
+We bound centered moments at zero field by summing over the distances
+between sampled sites. The only arm upper bounds we need for this
+purpose hold at every radius by comparison with criticality.
+
+\begin{lemma}[Local change of measure]\label{lem:tilt}
+Let $s\ge1$ be an integer, $p\le\pc$ and $0\le t w(s)\le B$.
+In a square of side at most $A_1s$, with the same arbitrary boundary
+partition at both fields, the ordinary-bond density
+$D_t=\mathcal L_t/\E_0 \mathcal L_t$ satisfies
+\begin{equation}\label{eq:density}
+              D_t\ge c(A_1,B),\qquad \E_0 D_t^2\le C(A_1,B).
+\end{equation}
+The constants are independent of $s$ and $p$.
+\end{lemma}
+
+\begin{proof}
+Consider first a rectangle $V$ of side lengths in $[n,2n]$.
+We claim that $S=\sum_{x\in V}(X_x-1/q)$ satisfies
+\begin{equation}\label{eq:moment}
+                |\E_0 S^k|\le k!\,[Cw(n)]^k,\qquad k\ge1.
+\end{equation}
+In the expansion over $x_1,\ldots,x_k\in V$, repetitions are allowed.
+Given the ordinary bonds, the label average vanishes if any free
+class contains exactly one \emph{index}. For a surviving term, put
+\[
+ d_i=\min\left\{\dist(x_i,\partial V),\ \min_{j\ne i}|x_i-x_j|\right\},
+ \qquad \min\varnothing=+\infty.
+\]
+A site with $d_i>0$ must reach another sample or the boundary.
+Even a connection using a boundary identification has an ordinary
+initial segment up to its first boundary visit. Thus a local arm to
+radius $\lfloor d_i/4\rfloor$ is necessary. The positive-radius
+boxes are disjoint, since the sum of two radii is at most half the
+distance between their centers. Each arm uses only internal bonds.
+Condition successively off these boxes and dominate by critical wired
+boxes, stopping the arms at a smaller fixed fraction of the radius
+for the buffered upper bound. By \eqref{eq:sums} this costs at most
+$C\pi(d_i)$ per index, also for $d_i<4$ after adjusting $C$.
+Coincident sites use $\pi(0)=1$. The conditional label product has
+absolute value at most one, so the absolute contribution is at most
+$C^k\prod_i\pi(d_i)$.
+
+For $x,y\in V$ write $b(x)=\pi(\dist(x,\partial V))$ and
+$K(x,y)=\pi(|x-y|)$. Since $\pi$ is decreasing,
+\[
+                  \pi(d_i)\le b(x_i)+\sum_{j\ne i}K(x_i,x_j).
+\]
+In the product of these bounds each index points to the boundary
+or to one other index. Sum first over any vertex of indegree zero,
+then delete it and repeat. Each deletion costs at most $Cw(n)$,
+since boundary layers have $O(n)$ sites and \eqref{eq:sums} gives
+\[
+   \sum_x b(x)\le Cw(n),\qquad
+   \sup_x\sum_yK(x,y)\le Cw(n),\qquad
+   \sum_{x,y}K(x,y)^2\le Cw(n)^2 .
+\]
+The remaining vertices form disjoint directed cycles of lengths
+$j\ge2$. The sum for one cycle is $\tr K^j$. Symmetry and the row
+bound give
+\[
+    |\tr K^j|\le\|K\|_{\mathrm{op}}^{j-2}\sum_{x,y}K(x,y)^2
+                   \le [Cw(n)]^j .
+\]
+This also holds for odd $j$, by summing absolute eigenvalue powers.
+There are $k^k\le e^k k!$ choices of arrows, proving
+\eqref{eq:moment}. The bound is on the absolute value of each
+signed moment, which suffices for the exponential series.
+
+When $2t Cw(n)\le1/2$, summation gives $\E_0 \mathcal L_{2t}\le2$.
+For general $B$ choose a small $\gamma=\gamma(B)>0$ by
+\eqref{eq:sums}, so that the same smallness condition holds for
+$n\le 2\gamma s$. For a square larger than $\gamma s$, partition the
+vertices in each coordinate into nearly equal integer intervals of
+lengths differing by at most one, using the same division in both
+coordinates. We can arrange that each piece has sides between
+$\gamma s/2$ and $2\gamma s$ and aspect ratio at most two for large
+$s$. Use the original square if smaller. The number of pieces is
+bounded in terms of $A_1,B$. Bounded $s$ and one-site squares are
+covered directly by the bounded exponential.
+
+Pin every piece boundary to $g$, including both endpoints of each
+bond between pieces. This coarsens the original partition even if
+it joined distant boundary portions. It increases the zero-field
+ordinary law and increases $\mathcal L_{2t}$ pointwise. Bonds between pieces
+are now loops at $g$, non-ghost component counts add, and the pinned
+exponential splits over sites. The expectation in this comparison
+therefore factors, giving $\E_0 \mathcal L_{2t}\le 2^{\#\text{pieces}}$
+for the partition just constructed. Finally $\mathcal L_t\ge1$ and conditional
+Cauchy--Schwarz gives $\mathcal L_t^2\le \mathcal L_{2t}$, proving \eqref{eq:density}.
+\end{proof}
+
+In particular, for every ordinary-bond event $E$, increasing or otherwise,
+\begin{equation}\label{eq:transfer}
+                c\,\mu_0(E)\le\mu_t(E)\le C\,\mu_0(E)^{1/2}
+\end{equation}
+under the boundary condition of Lemma~\ref{lem:tilt} on both sides.
+
+\subsection{Retaining the one-arm factor}\label{sub:arm}
+
+For every fixed $B>0$, uniformly in $r\ge1$, $p\le\pc$ and $t w(r)\le B$,
+\[
+ \sup_{\zeta}\mu_{B_r,p,t}^{\zeta}(0\conn\partial B_r)
+                         \le C_B\pi(r).
+\]
+Using \eqref{eq:transfer} directly would lose half the arm exponent.
+Instead average the possible starting points before applying
+Cauchy--Schwarz.
+
+Let $V=B_{\lfloor r/2\rfloor}$, $I=B_{\lfloor r/4\rfloor}$,
+and $X$ count sites in $I$ reaching $\partial V$ inside $V$.
+For every $x\in I$, $V\subset B_r(x)$. An arm from $x$ to
+$\partial B_r(x)$ must first reach $\partial V$. Thus, by translation
+and comparison with the boundary of $V$ wired to $g$, the left side
+above is at most $\E^1_{V,p,t} X/|I|$. At zero field, for distinct
+$x,y\in I$ with $j=|x-y|$, test the two initial arms in disjoint
+boxes of radius $\lfloor j/4\rfloor$. Successive conditioning and
+Section~\ref{sec:zero} bound the joint probability by $C\pi(j)^2$.
+Including the diagonal, \eqref{eq:sums} gives
+$\E^1_{V,p,0} X^2\le C w(r)^2$. Lemma~\ref{lem:tilt} now bounds the
+numerator by $C_B w(r)$, as required. Bounded radii cost a constant.
+
+Two consequences will be used repeatedly. If $1\le u\le n$ and
+$t w(u)\le B$, then for either limiting law
+\[
+ F_j\le C_B\pi(u)^j,\qquad j=1,2.
+\]
+Indeed, take boxes of radius $\lfloor u/4\rfloor$ at the one or two
+endpoints. They are disjoint in the two-point case. Apply the arm
+estimate successively, using \eqref{eq:sums} at this smaller radius.
+The same bound holds with an extra factor $\mu^i_{p,t}(E)$ if we
+intersect the connection event with any event $E$ determined off
+these boxes. We use this observation for a long middle portion of
+the connection.
+
+Conversely, uniformly for $p_0<p\le\pc$ and $t\ge0$,
+\[
+ F_j\ge c\,\pi(n\wedge L)^j e^{-C n/L},
+ \qquad j=1,2,
+\]
+with $n/\infty=0$. It suffices by monotonicity to work at zero field.
+For $F_1$ let the target be $(n,0)$, and for $F_2$ let it be $x$.
+Put $b=\lfloor(n\wedge L)/20\rfloor$. Join the origin to the target
+by a sequence of $O(1+n/L)$ centers starting and ending there, with
+successive distances at most $b/2$. Around each center require a
+circuit between radii $b$ and $2b$, and a horizontal crossing of the
+rectangle $[-4b,4b]\times[-b/4,b/4]$ translated to that center.
+The crossing runs through both its own inner square and the next
+one, with endpoints outside both outer squares. It therefore joins
+the two circuits. Finally require an arm to radius $3b$ at the
+origin and, for $F_2$, also at the target. The last circuit reaches
+distance at least $n$ from the origin. Buffered RSW, one-arm stability,
+\eqref{eq:sums} and FKG give the claim. We take $p_0$ close enough
+to $\pc$ that small $b$ occurs only for bounded $n$, when a prescribed
+short path suffices.
+
+\section{Exponential decay at small fields}\label{sec:small}
+
+\subsection{A path estimate for either lattice}\label{sub:path}
+
+Consider ordinary open paths or dual-open paths. Use centers
+$y\in h\Z^2$ for an integer $h\ge4$. Suppose that existence of a path
+from distance at most $h$ from $y$ to distance at least $2h$ implies
+an event $E_y$ supported in $B_{Ah}(y)$, for an integer $A\ge3$.
+Suppose also that, uniformly given the exterior of this box,
+$\Pr(E_y\mid\text{exterior})\le\varepsilon$ and
+$8\varepsilon^{1/(2A+1)^2}\le1/2$. Then the probability of a path
+from distance at most $h$ from the origin to distance at least $n$
+is at most $Ce^{-c n/h}$.
+
+Indeed, assign path vertices to nearest centers by coordinatewise
+rounding with consistent ties. Consecutive centers coincide or are
+star-adjacent, allowing diagonal steps. For $n\ge12h$ follow the
+path up to its first visit to distance at least $n/2$. At every
+center so visited the path comes within $h/2$ and eventually leaves
+the square of radius $2h$, so $E_y$ must hold. Erase loops from the
+center walk. Its endpoints are separated by at least $n/2-2h$,
+so take a self-avoiding prefix of $k=\lfloor n/(4h)\rfloor$ centers.
+There are at most $25\cdot8^k$ choices, allowing for the starting
+center. Coloring both grid coordinates modulo $2A+1$ gives a class
+of at least $k/(2A+1)^2$ centers with disjoint enlarged boxes.
+Successive conditioning on their exteriors bounds the union probability
+by $25\cdot2^{-k}$. Adjust the prefactor for smaller $n$. This
+argument only requires the conditional estimate at centers along
+the possible prefixes. It applies in a finite domain containing their
+boxes and passes to either limit.
+
+\subsection{Application above the thermal length}
+
+Choose an integer $A>3$ large enough to apply relative mixing with
+outer-to-inner ratio $A/2$. Let $N=ML$ for an integer $M\ge8$, and put
+\[
+ E_x=\{B_N(x)\conn\partial B_{2N}(x)\text{ inside } B_{2N}(x)\}.
+\]
+Cover the inner box by $O(M^2)$ translates of $B_L$ centered in it
+and the outer boundary by $O(M)$ such boxes centered on that boundary.
+The two sets of centers are at least $N$ apart. By \eqref{eq:box},
+$\phi_p(E_x)\le CM^3e^{-cM}$. Condition on the full exterior of
+$B_{AN}(x)$, denoted by $\mathcal F_x$. For $t w(AN)\le1$, mixing at
+zero field and \eqref{eq:transfer} give
+\begin{equation}\label{eq:small}
+       \mu_t(E_x\mid\mathcal F_x)\le C(M^3e^{-cM})^{1/2}
+                         =:\varepsilon_M .
+\end{equation}
+Here Lemma~\ref{lem:tilt} is used with $s=AN$, $A_1=2$ and $B=1$.
+In particular the constant in \eqref{eq:small} is independent of $M$,
+even with the entire boundary pinned to $g$.
+
+First fix $M$ so that $8\varepsilon_M^{1/(2A+1)^2}<1/2$.
+Then $t\le(AM)^{-2}/w(L)$ suffices, because
+$w(AML)/w(L)\le(AM)^2$. Section~\ref{sub:path} with $h=N$
+bounds the probability of a path from $B_N$ to $\partial B_n$
+by $Ce^{-cn/L}$.
+
+For $n\ge 12N$, a connection counted by $F_j$ contains a path
+from $\partial B_N$ to $\partial B_{\lfloor n/2\rfloor}$ in the
+closed annulus between them. Its existence is determined off the
+endpoint boxes of radius $\lfloor L/4\rfloor$ used in
+Section~\ref{sub:arm}. By the preceding bound and the conditional
+arm estimate this gives
+\[
+                  F_j\le C\pi(L)^j e^{-cn/L}.
+\]
+For $n<12N$ take $u=n\wedge L$ in Section~\ref{sub:arm} and
+enlarge the constant, since $M$ is fixed. The lower estimate there
+proves the other inequality of Theorem~\ref{thm:profiles}(1).
+Letting $n\to\infty$ proves the lower bound in \eqref{eq:main}.
+
+\section{The volume of crossing clusters}\label{sec:volume}
+
+From now on take an integer $s$ sufficiently large, with $100s\le L$,
+and set
+\begin{equation}\label{eq:range}
+                H=\frac{1}{w(s)},\qquad H/2\le t\le H .
+\end{equation}
+All constants in the local estimates are independent of the ratio
+$R/s$ used later. To detect a new connection by differentiating in
+the field, we will need substantial volume near \emph{both} ends of
+the connection. A straight path of length $s$ alone supplies too few sites.
+We first construct volume in a square, then show how to attach it to
+a crossing selected by an exploration.
+
+\subsection{One trial in a free square}\label{sub:trial}
+
+In a free zero-field box $B_{3b}$ with $6b\le L$, let $Q_0\subset B_b$
+be a square of side at least $b/5$. Let $V$ count the sites of $Q_0$
+joined to $\partial B_{2b}$ inside $B_{2b}$. Then
+\begin{equation}\label{eq:trial}
+                 \E_0 V\ge c w(b),\qquad \E_0 V^2\le Cw(b)^2 .
+\end{equation}
+For the first inequality, require an open circuit in the buffer
+between radii $2b$ and $3b$ and select the outermost one. Inside it
+the wired comparison of Section~\ref{sec:zero} applies to the event
+stopped at $\partial B_{2b}$. In the plane an arm of length $3b$
+about any $x\in Q_0$ implies this stopped event and has probability
+at least $c\pi(b)$. Only the stopped event is compared inside the
+circuit. Summing over $Q_0$ proves the assertion.
+
+For distinct $x,y$ at distance $j\le2b$, both paths must travel at
+least $b$. Test their initial arms in disjoint boxes of radius
+$\lfloor j/4\rfloor$ by successive conditioning. The joint probability
+is at most $C\pi(j)^2$. Summation by \eqref{eq:sums}, including the
+$O(b^2)$ diagonal, proves the second inequality. The second moment
+bound gives $\mu_0(V\ge c w(b))\ge c$. By FKG we can require at the
+same time an open circuit surrounding $B_b$ strictly between radii
+$b$ and $2b$, still with probability at least a constant. Every counted
+path meets this circuit at a lattice vertex. The joint event is
+increasing, so its lower bound persists under added wiring and any
+nonnegative field. The same proof works with other fixed proportions
+that leave positive relative buffers.
+
+\subsection{Uniform bounds in a local box}
+
+Write $U=B_{8s}$, allowing translates, and let $Y$ consist of its
+internal ordinary bonds. A $Y$-component uses no identifications at
+$\partial U$.
+
+\begin{lemma}\label{lem:volume}
+For every $\epsilon>0$ there are $N_0,K<\infty$ such that each of
+the following assertions holds with probability at least $1-\epsilon$
+under \eqref{eq:range}, uniformly given the exterior of $U$.
+\begin{enumerate}
+\item At most $N_0$ distinct $Y$-components meet both $B_{3s}$ and
+$\partial B_{4s}$.
+\item Each $Y$-component contained in $B_{5s}$ has at most $K w(s)$ sites.
+\end{enumerate}
+For every fixed $0<\eta<1/2$ there is also $\beta>0$ such that,
+with probability at least $1-\epsilon$, the following holds
+simultaneously at all $x\in B_{6s}$. If a $Y$-path from $x$ reaches
+distance at least $\eta s$, its component has at least $\beta w(s)$
+sites in $B_{\eta s}(x)$. These estimates hold for all sufficiently
+large $s$.
+\end{lemma}
+
+\begin{proof}
+All three failures are events of $Y$. By \eqref{eq:transfer} it
+suffices to make their zero-field probabilities at most
+$(\epsilon/C)^2$ with the same boundary partition, whether or not
+a failure is monotone. We work at zero field for the rest of the proof.
+
+\paragraph{Size and count.}
+The expected sum of squared sizes of components contained in $B_{5s}$
+is at most $Cw(s)^2$. Indeed, count ordered pairs in each component
+and use the two-arm calculation in \eqref{eq:trial} with the two
+local radii $\lfloor|x-y|/4\rfloor\wedge s$. The boxes fit in $U$,
+and truncation costs a bounded factor since $|x-y|\le10s$.
+Markov's inequality bounds the second failure probability by $C/K^2$.
+
+In a square annulus of fixed proportions, the number of distinct
+components of its own graph joining the two boundaries has a uniform
+geometric tail. Here we use annuli below scale $L$ with room for a
+buffered middle collar. Following \cite[(3.2)--(3.3)]{DM}, explore
+ordinary components from unvisited inner boundary sites, ignoring
+identifications. Finish each component and reveal its entire closed
+incident cut before testing for another crossing. In the remaining
+graph all residual identifications involve only original annular
+boundary vertices. No wiring has been created along the deleted cut.
+In a comparison annulus with all original boundary vertices wired,
+first close every bond incident to deleted vertices. The resulting
+partition on the remainder dominates the actual one. Releasing the
+closed bonds only increases the crossing probability. Even in the
+wired comparison a dual circuit in the middle collar has probability
+at least $c$ and prevents an ordinary crossing. Thus the conditional
+chance of another crossing component is at most $1-c$, including for
+the first one. Distinct $Y$-components in the first assertion give
+distinct crossing components in the annulus from $3s$ to $4s$.
+This proves the count bound.
+
+\paragraph{Reduction to short crossings.}
+For the last assertion use a grid of mesh $\rho=\lfloor\eta s/20\rfloor$.
+Choose a grid point within $\rho$ of $x$. The path must cross the
+annulus of radii $\rho,2\rho$ about this point. Take the side first
+hit on the outer boundary and the last preceding visit to its parallel
+inner side line. The intervening path crosses a $\rho$ by $4\rho$
+rectangle in its short direction. The rectangle with its $\rho$-buffer
+lies within distance $4\rho$ of $x$, hence in $B_{\eta s}(x)\subset U$.
+There are only $O_\eta(1)$ rectangles to consider.
+
+After a rotation and translation write $Q=[0,\rho]\times[0,4\rho]$.
+Following Pei \cite[Lemma~8]{Pei}, omit the vertical bonds on the two
+end sides in this auxiliary graph. Truncation at the last left visit
+before the first right hit preserves a crossing. We must obtain
+volume for every crossing component using only buffered rectangle
+estimates valid even at four states, as in \cite[Section 7.2]{WP}.
+
+\paragraph{Tightness of the number of crossings.}
+Fix $0<d<1/50$. A crossing with no point at distance at least $d\rho$
+from all four sides has a subcrossing of the middle third in one of
+the two horizontal strips of width $d\rho+O(1)$ along the top and
+bottom. Indeed, the strips are disjoint in that third. In each strip
+place at least $c/d$ vertical test rectangles of width about $d\rho$
+and height about $3d\rho$, extending past both edges of the strip.
+Keep their buffers of width $d\rho/4$ disjoint. They may extend
+outside $Q$, which is why we kept its neighborhood in $U$.
+Each vertical dual crossing blocks a strip crossing and has conditional
+probability at least $c_0>0$ given the other tests. The total error is
+at most $2(1-c_0)^{c/d}$ for fixed $d$ and large $\rho$.
+
+Cover the remaining interior by $O(d^{-2})$ boxes of radius about
+$d\rho/10$ whose doubles lie strictly inside $Q$. Each remaining
+crossing meets one such box and exits its double. Components assigned
+to the same box remain distinct in the annulus between the boxes.
+First choose $d$ small and then use the geometric tails on this finite
+cover. The number of crossing components of $Q$ thus exceeds a fixed
+$J_0$ with arbitrarily small probability.
+
+\paragraph{Stopping at a crossing.}\label{sub:stopping}
+Use the alternating exploration of \cite[Lemma~8]{Pei}.
+Take the lowest open left-to-right crossing. Above it take the lowest
+dual-open crossing in the same direction, then the lowest primal one
+above that, and continue. Only in this dual test do the omitted end
+bonds count as closed, so dual paths extend half a mesh past the ends.
+
+Between two simple crossings
+in different components, consider the quadrilateral bounded by them
+and the end sides. Trace the upper boundary of the set reachable from
+the lower crossing. Absence of an ordinary connection to the upper
+crossing gives a dual separator from left to right. Conversely such a
+separator precludes a connection in the auxiliary graph. The components
+are vertically ordered and the lowest available separator cannot skip
+the next component. Thus the primal representatives enumerate the
+crossing components once each.
+
+We give the measurability detail used here and for circuits.
+View a simple crossing as a crosscut, extending the strip slightly
+above and below if the crossing touches a horizontal side. The boundary
+of the union of two same-type crossings as seen from below contains a
+left-to-right crossing after excursions are erased. If a competitor
+dips below a proposed lowest crossing, this lower envelope gives a
+strictly lower route using only the candidate and bonds on its lower
+side. A preceding opposite-type separator remains below the route.
+This test works also for shared arcs, touching vertices and horizontal
+backtracking. Inducting over the alternating sequence, the entire
+prefix through a specified primal representative is decided by that
+path and the bonds below it. In particular no bond above it needs to
+be inspected.
+
+For two circuits of the same type surrounding a square, take the
+component of the intersection of their interiors containing the square.
+Tracing its boundary and erasing loops of zero winding about the square
+gives a circuit inside both. This tests innermost selection from the
+inside. Using the unbounded component outside their union gives the
+outermost selection from the outside.
+
+\paragraph{Attaching sites from the unexamined side.}
+Stop as soon as the $j$th primal representative $\Gamma$ is found.
+Divide the horizontal span into $n$ equal intervals. In the middle
+third of each, choose a highest vertex $v$ of $\Gamma$ over that third,
+breaking ties deterministically. Set $b=\lfloor\rho/(100n)\rfloor$.
+The boxes $B_{3b}(v)$ are disjoint and far from the vertical ends.
+At least $\rho/(6n)-O(1)$ horizontal space remains to one side of $v$
+in its middle third. On that side put a square $Q_0$ of side
+$\lfloor b/4\rfloor$ between heights $b/3$ and $2b/3$ above $v$,
+within $B_b(v)$. For large $b$ this is possible. All upward rays
+from $Q_0$ miss $\Gamma$. Thus $Q_0$ lies above the crossing, possibly
+beyond the top of $Q$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\small,
+  boxline/.style={draw=black!65,line width=.55pt},
+  known/.style={draw=pathcolor,line width=1.55pt,line join=round},
+  reach/.style={draw=touch,line width=1.35pt,line join=round},
+  contact/.style={circle,inner sep=0pt,minimum size=4.7pt,fill=touch,draw=white,line width=.45pt}]
+\begin{scope}
+  \node at (0,3.47) {\textbf{(a)} The stopped path};
+  \fill[pathcolor!7] (-3,3) -- (-3,-.75) -- (-1.78,-.75) -- (-1.78,-3)
+    -- (-.98,-3) -- (-.98,-.45) -- (-.42,-.45) -- (-.42,0) -- (1.15,0)
+    -- (1.15,-.85) -- (2.26,-.85) -- (2.26,-.38) -- (3,-.38) -- (3,3) -- cycle;
+  \draw[boxline] (-3,-3) rectangle (3,3);
+  \node[anchor=north west] at (-2.98,2.98) {$B_{3b}(v)$};
+  \node[text=pathcolor] at (0,1.51) {unexamined bonds $E^+$};
+  \draw[black!45,line width=.8pt] (-2.36,-.75) -- (-2.36,.43) -- (-1.59,.43)
+    -- (-1.59,.85) -- (.72,.85) -- (.72,0);
+  \draw[black!45,line width=.8pt] (0,0)--(0,.85) (1.67,-.85)--(1.67,.27)--(2.56,.27);
+  \draw[known] (-3.42,-.75) -- (-1.78,-.75) -- (-1.78,-3.38)
+    -- (-.98,-3.38) -- (-.98,-.45) -- (-.42,-.45) -- (-.42,0)
+    -- (1.15,0) -- (1.15,-.85) -- (2.26,-.85) -- (2.26,-.38) -- (3.42,-.38);
+  \node[text=pathcolor] at (2.63,-1.02) {$\Gamma$};
+  \node[contact,label=below:$c_1$] at (-2.36,-.75) {};
+  \node[contact,label=below:$v$] at (0,0) {};
+  \node[contact] at (.72,0) {};
+  \node[contact,label=below:$c_2$] at (1.67,-.85) {};
+  \node[font=\footnotesize,text=black!75] at (1,-2.18) {lower side};
+\end{scope}
+\begin{scope}[shift={(8.05,0)}]
+  \node at (0,3.47) {\textbf{(b)} A free trial};
+  \draw[boxline] (-3,-3) rectangle (3,3);
+  \draw[black!50,densely dotted] (-1,-1) rectangle (1,1);
+  \draw[black!55,dashed,line width=.8pt] (-1.62,-1.63) rectangle (1.62,1.63);
+  \draw[known] (-3.42,-.48)--(-.65,-.48)--(-.65,0)--(1.13,0)--(1.13,-.82)
+        --(2.34,-.82)--(2.34,-.33)--(3.42,-.33);
+  \node[text=pathcolor] at (2.57,-1.05) {$\Gamma$};
+  \filldraw[fill=touch!16,draw=touch] (.23,.37) rectangle (.48,.62);
+  \draw[reach] (.35,.5)--(.35,1.63)--(-1.62,1.63)--(-1.62,-.48);
+  \draw[reach,->] (-.25,1.63)--(-.96,1.63);
+  \fill[touch] (.35,.5) circle (1.55pt);
+  \node[contact] at (-1.62,-.48) {};
+  \fill[pathcolor] (0,0) circle (1.8pt);
+  \node[below] at (0,0) {$v$};
+  \node[fill=white,inner sep=1.2pt] at (.92,.5) {$Q_0$};
+  \draw[black!60] (-1.62,-.62)--(-2.20,-1.96)--(-1.97,-1.96);
+  \node[anchor=west,font=\footnotesize] at (-2.03,-1.96) {first contact};
+  \node[font=\footnotesize] at (0,2.2) {trial circuit};
+  \draw[black!60] (1.11,2.16)--(1.45,2.16)--(1.45,1.69);
+\end{scope}
+\end{tikzpicture}
+\caption{\label{fig:contact}The comparison on the upper side.
+In (a) the open path already connects all contact vertices, even
+when the segment joining $c_1$ to $c_2$ leaves the trial box.
+In (b) the same type of path is a fixed geometric curve in a free
+sample. The solid route from $Q_0$ follows the trial circuit only
+until it first touches that curve. The dotted square is $B_b(v)$.}
+\end{figure}
+
+Fix the stopped lower data. Let $E^+$ consist of the bonds of
+$B_{3b}(v)$ on the upper side, including bonds entering $\Gamma$
+from above and excluding the bonds of $\Gamma$ itself. We compare
+two laws on precisely this set (Figure~\ref{fig:contact}).
+In a fresh free copy of $B_{3b}(v)$, fix all other bonds of the box.
+Any vertex incident both to $E^+$ and to a discarded lower or path
+bond must lie on $\Gamma$, by planarity and the distance from the end
+sides. Thus the induced partition can at most wire together contact
+vertices on $\Gamma$. In the stopped configuration the known open
+path already joins \emph{all} these contacts, even those joined via
+segments outside this box. Fixing the rest of the actual exterior of
+$E^+$ can only add identifications. The stopped data are measurable off $E^+$.
+
+Comparing these conditional laws and averaging gives domination of the
+free copy on $E^+$. The comparison persists
+after conditioning on the outcomes of earlier disjoint trials.
+
+In the free copy view $\Gamma$ as a fixed geometric path. It passes
+through the center and exits the box, so it meets the trial circuit
+of Section~\ref{sub:trial}. Every successful site of $Q_0$ can follow
+its arm up to the first contact with $\Gamma$ or, if it meets the
+circuit first, follow the circuit up to that contact. Until contact
+it uses only $E^+$. Hence success of the free trial implies the
+increasing event on $E^+$ that at least $c w(b)$ sites attach to
+$\Gamma$. This event has conditional probability at least $c$ in
+the actual sample. The attachments may leave $Q$ but stay in the
+required neighborhood of $x$.
+
+For each $j$ separately, at the instant its representative is found,
+the chance of missing all $n$ trials is at most $(1-c)^n$. We never
+condition on the final number of representatives. The probability of
+a failure in $Q$ is bounded by the count tail beyond $J_0$ plus
+$J_0(1-c)^n$. Choose $J_0$ and then $n$ for the finite family of
+rectangles, before increasing $s$. Now $b/s$ is bounded below in
+terms of $\eta,n$, and $w(b)\ge (b/s)^2w(s)$ by \eqref{eq:sums}.
+A union bound and the transfer to $t$ complete the proof.
+\end{proof}
+
+\section{Local effects in a free annulus}\label{sec:screen}
+
+Let $R$ be a multiple of four with $R\le L/100$ and $m=R/s\ge512$.
+The law $\mu_t$ in this section is the joint law on the induced graph
+\[
+                  D=\{x\in\Z^2:R/4\le |x|\le4R\}
+\]
+with \emph{both} boundary components free. On the dual lattice set
+$S=\{x^*:|x^*|\le R\}$, $T=\{x^*:|x^*|\ge2R\}$ and define
+\[
+ f=\ind_{\{\text{there is no dual-open path from }S\text{ to }T\}},
+ \qquad P_t=\mu_t(f).
+\]
+The definitions of $D,S,T,f$ will also be used for larger $R$ in
+Section~\ref{sec:glue}. One may extend the configuration outside $D$ arbitrarily. Truncating a
+dual witness at its last exit from $S$ before its first visit to $T$
+leaves a path between layers $R-1/2$ and $2R+1/2$ in the middle band.
+
+When $f=1$ there is a simple open circuit surrounding $B_{R-2}$
+inside $B_{2R+2}$. Indeed, fill $S$, explore the dual-open reachable
+set, fill its holes and trace its outer boundary of open primal bonds.
+Splitting the boundary walk at repeated vertices leaves a circuit with
+nonzero winding about the inner square. Conversely an open circuit
+surrounding the center in the collar from $5R/4$ to $7R/4$ forces $f=1$.
+Buffered zero-field RSW and monotonicity give
+\begin{equation}\label{eq:base}
+                             P_t\ge c_*>0 .
+\end{equation}
+Our aim is to make $1-P_H$ small uniformly in $p$ by taking $m$ large.
+The comparisons in the next two sections adapt
+\cite[(M7)--(M11)]{WP} to this geometry.
+
+For a box $B\subset D$, let $0_B$ and $1_B$ mean that all its internal
+ordinary bonds and all ghost bonds based in $B$ are fixed closed or
+open, respectively. Define
+\[
+ d(B)=P_t-\mu_t(f\mid0_B),\qquad d^+(B)=\mu_t(f\mid1_B)-P_t .
+\]
+Both quantities are nonnegative and increase with inclusion of boxes.
+All conditioning atoms have positive probability in \eqref{eq:range}.
+Use the notation
+\[
+        B(z)=B_s(sz),\qquad d_z=d(B(z)),\qquad z\in\Z^2.
+\]
+We work locally at $z$ with $B_{27s}(sz)\subset D$. In local formulas
+all boxes without specified centers are centered at $sz$.
+
+\subsection{Two circuit comparisons}\label{sub:cuts}
+
+Suppose that a decreasing event $E$ of positive probability implies
+a surrounding dual-open circuit in a specified local collar strictly
+outside $B$. We only use collars in the interior of $D$ of outer
+diameter at most $50s+4$. Then
+\begin{equation}\label{eq:shield}
+                        \mu_t(f\mid E)\le P_t-d(B).
+\end{equation}
+
+To prove this, select the innermost such circuit and fix the cut and
+its inside data first. Its selection is decided by these data as in
+Section~\ref{sub:stopping}. All primal bonds crossing the circuit are
+closed. The inside and outside graphs share $g$, but the number of
+components disjoint from $g$ in their union is exactly the sum of
+the two counts. The weights factor, leaving a free cut on the
+outside. In particular, fixing the inside has no further effect on
+the outside law.
+
+A dual witness entering and leaving the interior can be rerouted along
+the circuit. If its initial point lies inside, the geometric set $S$
+meets the circuit, since it is connected and too large to be enclosed.
+Start the rerouted path at such an intersection. The same argument
+applies at $T$. This uses only geometric connectedness of the targets.
+Their separation exceeds the local diameter, so a witness cannot lie
+wholly inside. Consequently replacing all interior ordinary and ghost
+bonds by zeros leaves both the answer and the outside law unchanged.
+For the fixed geometric cut this all-closed condition includes $0_B$.
+Monotonicity bounds the resulting mean by $P_t-d(B)$. Finally impose
+$E$ on the remaining outside bonds. With the cut and inside fixed,
+this is a decreasing restriction, so conditional FKG can only lower
+the mean. This proves~\eqref{eq:shield} after averaging.
+
+For the reverse comparison let a surrounding primal open circuit enclose
+$U=B_{8s}$. Select the innermost circuit in its collar and certify a
+connection of that circuit to $g$ using only the circuit and its
+interior. The outside law now has all its circuit vertices wired to
+$g$. Filling the circuit and interior with ones, including the ghost
+bonds there, induces exactly this wiring. A dual witness cannot cross
+the circuit or fit inside it. The replacement therefore preserves $f$
+and the outside law. Since it includes $1_U$, the mean given these
+stopped data is at least $P_t+d^+(U)$. A mark discovered by exploring
+outside would give no such conditioning argument.
+
+\subsection{Bounding both deviations by closing nearby boxes}
+
+Let $Y$ again consist of the internal ordinary bonds of $U$ and write
+$h(Y)=\mu_t(f\mid Y)$. We show that with $J=25$ and a fixed $C_0$,
+\begin{equation}\label{eq:osc}
+              \|h-P_t\|_\infty\le C_0\sum_{|j-z|\le J}d_j .
+\end{equation}
+In particular $C_0$ will be fixed before the error tolerances in the
+volume estimates are chosen.
+
+Put $Z=B_{16s}$. Let $G$ be the event that there is an open circuit
+surrounding the center between radii $10s$ and $13s$, and that the
+innermost one has a mark certified on or inside it. Then
+$\mu_t(G)\ge a_0>0$. To see this, the fixed-proportion first and
+second moment estimates of Section~\ref{sub:trial}, with central sites
+in $B_s$, target $\partial B_{14s}$ and buffer to radius $16s$, give a
+positive probability of at least $c w(s)$ such sites reaching the
+target. Require also the open circuit by FKG. All these sites reach
+the selected circuit from inside before reaching the target.
+Given ordinary bonds and any earlier ghost tests, the conditional
+probability of opening a specified ghost bond is at least
+\[
+                   \frac{e^t-1}{e^t+q-1}\ge c t\qquad(0<t\le1).
+\]
+Thus the chance of missing all these sites is at most
+$\exp(-c't w(s))$, bounded away from one by \eqref{eq:range}.
+This proves the probability bound for $G$. The extension to radius
+$14s$ was used only for that bound. In applying the reverse comparison
+we condition solely on the innermost circuit and its inside certificate.
+
+On $G^c$ we may expose all bonds of $Z$ and use $P_t-d(Z)$ as a lower
+bound for the conditional mean, since $G$ is determined in $Z$.
+With $a=\mu_t(G)$, averaging gives
+\[
+      0\ge a\,d^+(U)-(1-a)d(Z),\qquad d^+(U)\le a_0^{-1}d(Z).
+\]
+Since $d(U)\le d(Z)$, comparison with $0_U$ and $1_U$ bounds
+$\|h-P_t\|_\infty$ by $(1+a_0^{-1})d(Z)$.
+
+To bound $d(Z)$, construct decreasing events $A_i$, each supported
+in some $B(j_i)$ with $|j_i-z|\le25$, whose intersection $A$ forces
+a dual circuit surrounding $Z$ between radii $18s$ and $22s$.
+Here is one placement. Take $b_0=\lfloor s/20\rfloor$ and shift the
+square of radius $20s$ by half a mesh in both coordinates onto the
+dual lattice. Along each side center dual rectangles of length
+$6b_0$ and width $2b_0$ with the first and last centers at the corners.
+Use nearly equally spaced centers at distance at most $3b_0$.
+Require long crossings and transverse crossings of consecutive
+overlaps on each side. Each parallel overlap has length at least
+$3b_0$. At a corner the perpendicular crossings meet in a common
+$2b_0$-square. Following the successive contacts yields a closed walk
+of winding number one up to orientation, hence a surrounding circuit.
+
+There are boundedly many tests, and buffers of width $b_0/2$ fit in
+$B_{24s}$. Each tested primal bond lies with both endpoints within
+$3b_0+2$ of the corresponding rectangle center. Moving to the nearest
+$s$-grid center adds at most $s/2$, so the support fits in $B(j_i)$.
+Condition off $B_{24s}$ and use buffered zero-field RSW, FKG for
+decreasing events and the lower bound in \eqref{eq:transfer}.
+It follows that $\mu_t(A)\ge c>0$.
+
+Couple $\mu_t$ below $\mu_t(\,\cdot\mid f=1)$ in the coordinate order,
+using FKG and finite stochastic domination. If $A$ is lost in this
+coupling then some $A_i$ is lost. For a decreasing event the loss
+probability times $P_t$ is the negative of its covariance with $f$.
+By \eqref{eq:shield} for $A$ and by closing the support box of each
+$A_i$,
+\[
+ \mu_t(A)d(Z)\le-\Cov_t(f,\ind_A)
+   \le\sum_i -\Cov_t(f,\ind_{A_i})
+   \le\sum_i\mu_t(A_i)d_{j_i}\le\sum_i d_{j_i}.
+\]
+Absorbing bounded multiplicities proves \eqref{eq:osc}.
+
+\Needspace{8\baselineskip}
+\section{New connections and the field derivative}\label{sec:gain}
+
+The number of boxes in the annulus grows with $R/s$. A small fixed
+error per box could exceed the total response we are trying to bound.
+The following comparison instead makes the error proportional to
+nearby losses. We retain the mass of a signed measure in the coupling
+to obtain this factor.
+
+\begin{lemma}\label{lem:charge}
+Fix $\lambda>0$. For all sufficiently large $s$,
+$t$ as in \eqref{eq:range} and $z$ with $B_{27s}(sz)\subset D$,
+\begin{equation}\label{eq:charge}
+ d_z\le C_\lambda H\Cov_t(f,M_U)
+                +\lambda\sum_{|j-z|\le J}d_j,\qquad U=B_{8s}(sz).
+\end{equation}
+Here $C_\lambda$ and the lower cutoff for $s$ are independent of $m$.
+\end{lemma}
+
+\begin{proof}
+Translate the local center to zero. Choose integer radii $\ell,k$
+independently and uniformly in $[2s,3s]$ and $[4s,5s]$, independently
+of the bonds. Write $I=B_\ell$, $O=U\setminus B_{k-1}$.
+Let $A_{\ell k}$ be the event that a $Y$-component meets both $I$ and
+$O$. On its complement fill $I$ and trace the outer boundary of the
+ordinary reachable set, which is contained in $B_{k-1}$. This supplies
+a dual-open circuit around $B_s$ between radii $\ell+1/2$ and $k-1/2$.
+Conversely a surrounding dual circuit between $13s/4$ and $15s/4$
+implies $A_{\ell k}^c$ for every allowed pair of radii. Buffered RSW
+and \eqref{eq:transfer} bound its probability below by $c_2>0$.
+By \eqref{eq:shield}, for each fixed pair,
+\begin{equation}\label{eq:radial}
+ \Cov_t(f,\ind_{A_{\ell k}})
+    =\mu_t(A_{\ell k}^c)\big[P_t-\mu_t(f\mid A_{\ell k}^c)\big]
+    \ge c_2 d_z .
+\end{equation}
+
+\paragraph{An ordered coupling with its original mass.}
+Let $\nu$ be the marginal of $Y$ and set
+$g_U(Y)=\mu_t(M_U\mid Y)$. Both $h$ and $g_U$ are increasing by
+conditional monotonicity. The two measures
+\[
+          \nu^-=(P_t-h)_+\,\nu,\qquad
+          \nu^+=(h-P_t)_+\,\nu
+\]
+have common mass $\tfrac12\E_\nu |h-P_t|$. For every increasing $b$
+the integral of $b$ against $\nu^+-\nu^-$ equals
+$\Cov_\nu(h,b)\ge0$. There is thus a finite measure $Q$ on
+$Y^-\le Y^+$ with marginals $\nu^-,\nu^+$. Indeed the upward
+closure of every set has $\nu^+$-mass at least the $\nu^-$-mass of
+the set, which is exactly the finite bipartite flow criterion. Use
+the zero measure if the common mass vanishes.
+
+Without dividing by this mass we have, for any test $b$ on $Y$,
+\begin{equation}\label{eq:residual}
+\begin{aligned}
+ \int [b(Y^+)-b(Y^-)]\dd Q&=\Cov_t(f,b(Y)),\\
+ \int [g_U(Y^+)-g_U(Y^-)]\dd Q
+    &=\Cov_\nu(h,g_U)\le\Cov_t(f,M_U).
+\end{aligned}
+\end{equation}
+The difference in the second line is the mean conditional covariance
+given $Y$, nonnegative by FKG on the remaining bonds. Crucially,
+\eqref{eq:osc} bounds \emph{both} marginal densities with respect to
+$\nu$ by $C_0\sum_{|j-z|\le J}d_j$.
+
+\paragraph{Gain on a new crossing.}
+Call a pair a switch if $A_{\ell k}$ fails for $Y^-$ and holds for
+$Y^+$. Consider a witnessing component $C$ in $Y^+$ with at least
+$\beta w(s)$ sites in each of $I,O$. For $x\in C\cap I$ its old
+component $C_x^-$ misses $O$, hence lies in
+$B_{k-1}\subset B_{5s}$, strictly inside $U$. No ordinary bond outside
+$Y^-$ can attach to it. Its conditional mark probability is exactly
+$u(t|C_x^-|)$. In the new configuration the mark probability is at
+least $u(t|C|)$ by ignoring exterior help. Since $C_x^-\subset C$
+and $C\cap O$ is disjoint from $C_x^-$,
+\[
+             |C|\ge |C_x^-|+\beta w(s).
+\]
+Suppose all these old components have size at most $K w(s)$. By
+\eqref{eq:range}, their original arguments of $u$ are at most $K$
+and the increase is at least $\beta/2$. Thus each site gains at least
+\[
+    \kappa=\min_{0\le v\le K}\big(u(v+\beta/2)-u(v)\big)>0 ,
+\]
+since $u'(v)=q e^v/(e^v+q-1)^2$. All other conditional mark probabilities
+are nondecreasing. Summing gives
+$g_U(Y^+)-g_U(Y^-)\ge\beta\kappa w(s)=\beta\kappa/H$.
+Linearity of expectation permits many sites to share the same old
+component. The cutoff on old sizes is essential since $u(v)$ tends
+to one and the increment has no positive lower bound on $[0,\infty)$.
+
+\paragraph{Avoiding tangencies to the two radii.}
+Fix $\alpha>0$. Under $\nu$ choose $K,N_0$ by Lemma~\ref{lem:volume}
+so that exceeding the size bound in $Y^-$ or the count bound in $Y^+$
+has probability at most $\alpha$ for each test under the original law. Each possible new witness joins $B_{3s}$
+to $\partial B_{4s}$. For a fixed configuration satisfying the count
+bound, record the minimum and maximum radii of each of these components.
+Exclude $\ell$ within $2\eta s$ of a recorded minimum or $k$ within
+$2\eta s$ of a recorded maximum. Each endpoint excludes at most
+$4\eta s+O(1)$ of $s+1$ choices. The probability of any such exclusion
+is at most $C N_0(\eta+1/s)$. Choose $\eta<1/8$ small and then $s$
+large so that it is at most $\alpha$.
+
+A remaining witness has a point of radius at most $\ell-\eta s$ and,
+by unit radial steps, a point of radius between $k+\eta s$ and
+$k+2\eta s$. Both belong to $B_{6s}$. A path joining them travels
+at least $\eta s/2$ from either end. The boxes of that radius about
+the points lie in $I$ and $O$, respectively. The simultaneous
+conclusion of Lemma~\ref{lem:volume} with parameter $\eta/2$ supplies
+the two required volumes, with one further failure probability at
+most $\alpha$. This fixes $\beta>0$.
+
+Integrate over $Q$ and the independent radii. There is one exceptional
+event for the lower marginal and three for the upper, including the
+radius exclusion averaged at fixed $Y^+$. Their combined mass is at
+most $4\alpha C_0\sum_{|j-z|\le J}d_j$. By the first line of
+\eqref{eq:residual} the switch mass for each pair of radii is exactly
+the covariance in \eqref{eq:radial}. On the remaining switches use
+the gain just proved, and on all other pairs use nonnegativity of the
+gain. The second line of \eqref{eq:residual} yields
+\[
+  c_2d_z\le \frac{H}{\beta\kappa}\Cov_t(f,M_U)
+                    +4\alpha C_0\sum_{|j-z|\le J}d_j .
+\]
+Since $C_0,c_2,J$ were fixed first, we can choose
+$4\alpha C_0\le c_2\lambda$ before choosing $K,N_0,\eta,\beta$
+and the lower cutoff for $s$. This proves \eqref{eq:charge} with
+$C_\lambda=1/(c_2\beta\kappa)$.
+\end{proof}
+
+\section{A circuit with high probability}\label{sec:tree}
+
+We now prove the free annulus estimate. The proof follows the block
+interpolation and weighted summation of \cite[(M12)--(M15)]{WP}.
+We give the conditioning argument in detail because using a separate
+cost for every bond in a box would introduce a factor depending on
+the scale.
+
+\begin{proposition}\label{prop:annulus}
+There are $a\in(0,1)$, $C_3<\infty$ and $s_0$ such that, for integers
+$s\ge s_0$ and $R$ divisible by four with $R\le L/100$ and $R/s\ge512$,
+the probability of a dual-open crossing from $S$ to $T$ in the free
+annulus $D$ at field $1/w(s)$ is at most $C_3(s/R)^a$.
+\end{proposition}
+
+The estimate rests on two facts. An exploration starting at a random
+dual layer inspects any particular box with small probability. The sum
+of the effects of closing boxes is controlled by the field derivative,
+up to an error from the outer part of the domain.
+
+\Needspace{13\baselineskip}
+\subsection{Revealing whole blocks}
+
+We use the interpolation of Duminil-Copin, Raoufi and Tassion
+\cite[Theorem~1.1]{DRT}, whose inequality uses single-bit covariances.
+The following form charges a block only once.
+
+\begin{lemma}[Block decision inequality]\label{lem:block}
+Let $\mu$ be a strictly positive law on finitely many bits such that
+the conditional probability of a one at any unfixed coordinate
+is nondecreasing in the fixed values. Partition
+the bits into disjoint blocks. Suppose an adaptive algorithm reads
+whole blocks until it determines an increasing Boolean function $f$.
+Let $\delta_i$ be the probability that it reads block $i$.
+If $Z_i$ is the event that every bit of block $i$ is zero, then
+\begin{equation}\label{eq:block}
+      \Var_\mu f\le\sum_i\delta_i\big[\mu(f)-\mu(f\mid Z_i)\big].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix any internal randomness of the algorithm, cache blocks already
+read and fix the order of coordinates inside each block. Give each
+bit $e$ two independent uniform variables $U_e,V_e$, independent
+also across bits. The original run uses the first stack $U$ to
+simulate each bit at its conditional probability given the preceding
+bits. Write $i_1,\ldots,i_\tau$ for the queried blocks in this run.
+After it stops, append all remaining blocks in a fixed order.
+
+For $0\le j\le\tau$ define a hybrid $X^j$ along this same order.
+Use $V$ in the first $j$ blocks and in all blocks after $\tau$, and
+$U$ in the remaining queried blocks. Each hybrid recomputes conditional
+probabilities using \emph{its own} preceding values. Only the original
+run decides the order and when to stop. The initial answer $f(X^0)$
+is the original answer. Given the whole first stack, the terminal
+hybrid uses fresh variables $V$ in a fixed order, so has law $\mu$
+independently of the initial answer.
+
+\paragraph{The history for one comparison.}
+For the step from $j-1$ to $j$, condition on the original first-stack
+history just before query $j$, on the event it occurs. This determines
+the preceding order and the current block $i=i_j$. No future query
+or stopping decision is fixed. Both hybrids regenerate their common
+prefix on the preceding set $A$ using $V$, so it has the ordinary
+marginal $\mu_A$ under this conditioning.
+
+From this point on, the joint history just before bit $e$ consists
+of the initial conditioned data, the order and stopping decisions made
+so far, and both stacks' uniforms and all simulated values at the
+already processed bits. It contains neither uniform at any unprocessed
+bit. In particular the identity of $e$ and the stack to be used in
+each hybrid are known before either $U_e$ or $V_e$ is read. We may
+continue the original trajectory alongside the hybrids to make future
+decisions. For a test function $b$ and a partial hybrid $x_F$ the
+quantity $\mu(b\mid x_F)$ has conditional mean unchanged at the next
+step, since
+\[
+ \sum_{a=0}^1 \mu(x_e=a\mid x_F)
+          \,\mu(b\mid x_F,x_e=a)=\mu(b\mid x_F).
+\]
+This identity holds given the joint history for each hybrid separately.
+Iteration, starting with the regenerated prefix, shows that both
+outputs have law $\mu$ given the pre-query history. Conditioning on
+the final order instead could reveal future first-stack values.
+
+\Needspace{7\baselineskip}
+\paragraph{A common lower sample.}
+Keep the regenerated prefix, force the whole current block to zero
+and use the common suffix uniforms in the order specified by the
+original run. The forced sample $X^*$ is identical for both hybrids
+and lies below both, bit by bit, by conditional monotonicity.
+The preceding conditional-mean argument started just after the forced
+block gives its remaining law given the prefix and zeros. Consequently
+its mean answer given the pre-query history is
+\[
+       \int\mu(f\mid x_A,Z_i)\,\mu_A(\dd x_A)
+                         \ \ge\ \mu(f\mid Z_i).
+\]
+Indeed the integrand is increasing, and $\mu_A$ dominates the prefix
+law given $Z_i$ by monotonicity. The inequality
+\[
+ |f(X^{j-1})-f(X^j)|
+       \le f(X^{j-1})+f(X^j)-2f(X^*)
+\]
+therefore bounds the conditional mean step by
+$2[\mu(f)-\mu(f\mid Z_i)]$. Sum over actual queries using their
+visit indicators. The two independent Boolean endpoint answers
+differ with probability $2\Var_\mu f$. Telescoping, canceling two
+and averaging over internal randomness proves \eqref{eq:block}.
+\end{proof}
+
+\subsection{Exploration from a random layer}
+
+Assign every ordinary bond to the nearest $sz$ to its midpoint, with
+deterministic ties. Its endpoints are at distance at most
+$s/2+1/2\le s$ from $sz$. Ghost bonds form separate blocks that are
+never queried. Choose uniformly one of the $R+2$ half-integer radii
+from $R-1/2$ through $2R+1/2$. In this closed band explore all
+dual-open components meeting the chosen layer. When a bond is needed,
+read its entire block and cache the extra answers. Grow the exploration
+only along the required incident bonds. Every truncated dual witness
+meets the layer, so the algorithm determines $f$. A queried center
+has index in
+\[
+           \bP=\{z\in\Z^2:R-2s\le |sz|\le2R+2s\}.
+\]
+
+For a fixed layer of radius $r$ put $d=\big||sz|-r\big|$.
+If block $z$ is queried and $d>8s$, the already explored dual path
+from the layer to an endpoint of the bond about to be tested reaches
+within $2s$ of $sz$. This holds even if the tested dual bond is closed.
+Between radii $3s$ and $\min(d/2,R/4)$ about $sz$ place disjoint
+buffered annuli. For instance use radii $b,2b$ with a buffer of
+$b/4$ on each side, quadrupling $b$ at each step. Keep only those
+whose full buffers fit. All lie in $D$ for $z\in\bP$, and their
+scales are below $L$. Each has conditional probability at least a
+fixed positive constant of an open primal circuit by comparison
+with free zero field and buffered RSW. Such a circuit blocks the
+required dual arm.
+
+Since $d\le R+3s$, there are at least $c\log(d/s)-C$ available
+annuli for $d>8s$. Successive conditioning bounds the query
+probability at fixed $r$ by
+$C\min\{1,(s/(1+d))^a\}$ for some $0<a<1$, decreasing $a$ if
+necessary. Averaging over the layer gives
+\[
+          \delta_z\le\frac C R
+                 \left(s+s^a\sum_{j=1}^{2R}j^{-a}\right)
+                           \le C m^{-a}.
+\]
+The joint law is strictly positive in \eqref{eq:range}. Closing
+the actual block costs at most $d_z$, since $0_{B(z)}$ closes a
+superset of its bonds. Thus Lemma~\ref{lem:block} gives
+\begin{equation}\label{eq:variance}
+              P_t(1-P_t)\le C m^{-a}\sum_{z\in\bP}d_z .
+\end{equation}
+
+\subsection{Summing the local comparisons}\label{sub:weights}
+
+\begin{proof}[Proof of Proposition~\ref{prop:annulus}]
+To sum \eqref{eq:charge}, give the queried region weight one and
+decrease the weights as we approach either boundary. Put
+\[
+ r_z=\dist_\infty(z,\bP),\qquad v_z=2^{-r_z},\qquad
+                  \bW=\{z:r_z\le m/4\}.
+\]
+For $z\in\bW$ we have $3R/4-2s\le |sz|\le9R/4+2s$. The distances
+to the two boundaries are at least $R/2-2s$ and $7R/4-2s$,
+respectively. Thus all $B_{27s}(sz)$ fit, even for $m=512$.
+For neighbors just outside $\bW$ that occur in \eqref{eq:charge},
+their boxes of radius $s$ still fit since $J+1=26$. The larger
+revealment collar of radius $R/4$ was needed only on $\bP$.
+Both original boundaries remain free.
+
+Choose $\lambda>0$ once so that
+$\lambda(2J+1)^2 2^J\le1/2$. Multiply \eqref{eq:charge} by $v_z$
+and sum over $\bW$. Since distance to a set is $1$-Lipschitz,
+$v_z\le2^J v_j$ for $|j-z|\le J$. Hence the terms with $j\in\bW$
+on the right cost at most half the weighted sum on the left.
+A term with $j\notin\bW$ has $r_z>m/4-J$. As $d_j\le1$ and
+$|\bW|=O(m^2)$, their total is at most $C m^2 2^{-m/4}$, also
+for nonintegral $m$.
+
+Each site belongs to at most $17^2$ boxes $B_{8s}(sz)$. By the
+nonnegative site covariances in \eqref{eq:derivative},
+\[
+ \sum_{z\in\bW} v_z\Cov_t(f,M_{B_{8s}(sz)})
+    \le 17^2\Cov_t(f,M_D)=\frac{q}{q-1}\,17^2\,\frac{dP_t}{dt}.
+\]
+After absorption this gives
+\begin{equation}\label{eq:sum}
+       \sum_{z\in\bP} d_z\le C H\,\frac{dP_t}{dt}
+                                      +C m^2 2^{-m/4}.
+\end{equation}
+Throughout $[H/2,H]$ we have $P_t\ge c_*$ by \eqref{eq:base} and
+$1-P_t\ge1-P_H$ by monotonicity. Combining \eqref{eq:variance}
+and \eqref{eq:sum} and integrating gives
+\[
+ c_*(1-P_H)\frac{H}{2}
+    \le C m^{-a}\left[ H(P_H-P_{H/2})+\frac H2 m^2 2^{-m/4}\right].
+\]
+Divide by $H/2$ and use $P_H-P_{H/2}\le1$. The polynomial times
+the exponential is bounded on $m\ge512$, so
+\begin{equation}\label{eq:annulus}
+             \mu^0_{D,p,1/w(s)}(f=0)\le C_3 (s/R)^a .
+\end{equation}
+The constants and $s_0$ are independent of $m$. In particular,
+every use of the field density estimate was on a box of side $O(s)$.
+\end{proof}
+
+\section{From free annuli to an infinite cluster}\label{sec:glue}
+
+\subsection{Exponential decay of dual paths}
+
+Fix $\varepsilon=16^{-81}$. Choose an integer $m_0\ge512$ with
+$C_3m_0^{-a}\le\varepsilon$. Let $s\ge s_0$ be any integer with
+$t w(s)\ge1$ and take $h=4\lceil m_0s/4\rceil\le L/100$.
+Apply Proposition~\ref{prop:annulus} at radius $h$. At any translate
+by a center in $h\Z^2$, a dual path from distance at most $h$ to
+distance at least $2h$ forces the translated failure $f=0$. Even
+given the entire exterior of $B_{4h}$ about that center, its probability
+is at most $\varepsilon$. Indeed, conditioning further off the translated
+annulus gives a boundary partition there. Both the extra wiring and
+raising the field from $1/w(s)$ can only decrease failure.
+
+Thus Section~\ref{sub:path} applies with $A=4$, since
+$8\varepsilon^{1/81}=1/2$. It follows in either limiting law that
+\begin{equation}\label{eq:dual}
+ \mu^i_{p,t}\big(\text{a dual-open path joins }
+       \{|x^*|\le h\}\text{ to }\{|x^*|\ge n\}\big)\le C e^{-c n/h}.
+\end{equation}
+In particular no factor of $h$ is lost to the number of possible
+starting points.
+
+The same argument improves the estimate for a free annulus of
+\emph{any} radius $R$ divisible by four and much larger than $h$.
+For $R\ge100h$, a dual crossing has a vertex with radius within one
+of $3R/2$. Round this vertex to a center of $h\Z^2$ and follow the
+crossing to distance $\lfloor R/4\rfloor$ from that center.
+All boxes needed for the prefix in Section~\ref{sub:path} fit
+strictly inside the annulus $D$, since they lie within
+$R/8+5h+1$ of the center. There are $O((R/h)^2)$ possible centers.
+A union bound and absorption of the polynomial into the exponential
+give, with adjusted constants also for $R<100h$,
+\begin{equation}\label{eq:boost}
+                       \mu^0_{D,p,t}(f=0)\le C e^{-c R/h}.
+\end{equation}
+Only $h$ has to be below the thermal length in this argument.
+
+\subsection{The infinite cluster and its density}\label{sub:density}
+
+We first work with $s=s(t)$ and $t$ so small that $s\ge s_0$ and
+$s\ge4$. Minimality gives
+\[
+      1\le t w(s)< w(s)/w(s-1)\le (s/(s-1))^2\le4 .
+\]
+There is no assumption here that $w$ is increasing.
+To ensure $h\le L/100$ when $p<\pc$, take
+$C_*=(400(m_0+1))^2$ and $t\ge C_*/w(L)$. For large $L$ the integer
+$u=\lfloor L/(100(m_0+1))\rfloor$ satisfies $t w(u)\ge1$
+by \eqref{eq:sums}. Thus $s\le u$ and $h\le(m_0+1)s\le L/100$.
+At $p=\pc$ the restriction on $h$ is automatic.
+
+For $r\ge 12h$, a dual-open circuit surrounding the origin with
+maximum radius in $[r,2r)$ contains two vertices at distance at least
+$r$ from each other. Round a farthest vertex to a center of $h\Z^2$.
+The circuit then gives a dual path starting within $h$ of that center
+and reaching distance at least $r/2$. By \eqref{eq:dual} and a
+union bound over $O((r/h)^2)$ centers the probability is at most
+$C e^{-c r/h}$. Summing over dyadic ranges gives the same bound
+for a surrounding dual circuit reaching radius $r$.
+
+Choose a fixed integer $K$ so large that the probability of no such
+circuit at radii $Kh$ and above is at least $1/2$. This is an
+increasing event. If the origin reaches $\partial B_{2Kh}$ and its
+cluster is finite, the exterior boundary of the cluster gives just
+such a dual circuit. Indeed, the outer boundary of the union of the
+unit squares centered at cluster sites consists of duals of closed
+bonds. Splitting the boundary walk at repeated vertices gives a
+simple circuit surrounding the origin. It encloses the entire cluster
+since it crosses no open bond. By FKG and the lower arm estimate of
+Section~\ref{sub:arm},
+\begin{equation}\label{eq:theta}
+ \theta^i(p,t)\ge\tfrac12 F_1(2Kh)
+      \ge c\,\pi(2Kh\wedge L)e^{-C Kh/L}\ge c'\pi(s).
+\end{equation}
+The last step uses $h\asymp s$ with a fixed ratio and \eqref{eq:sums}.
+
+If all ordinary clusters were finite, filling $B_n$ and adjoining
+all clusters meeting it would give a finite connected set with only
+closed outgoing bonds. Its exterior boundary would give surrounding
+dual circuits of arbitrarily large radius, an event of probability
+zero. Moreover, \eqref{eq:boost} and boundary comparison make the
+failure probabilities summable over dyadic $R$. Almost surely there
+are ordinary open circuits surrounding arbitrarily large squares.
+Any two infinite clusters would both meet one of these circuits.
+This proves existence and uniqueness without an ergodicity assumption.
+
+By FKG and uniqueness, $F_2(x)\ge\theta^i(p,t)^2$.
+For $n\ge s$ this and \eqref{eq:theta} give the two lower bounds
+of Theorem~\ref{thm:profiles}(2). For $n<s$ use Section~\ref{sub:arm}.
+The upper bounds follow from the same section with $u=n\wedge s$,
+since $tw(u)$ is bounded by \eqref{eq:sums}. Equation~\eqref{eq:dual}
+gives the asserted dual estimate by translation.
+
+Fix a small field $t_0>0$ up to which the preceding argument applies,
+and increase $p_0$ so $C_*/w(L)\le t_0$ whenever $p_0<p<\pc$.
+For $t\ge t_0$, $1\le s(t)\le s(t_0)$. Monotonicity from $t_0$
+therefore gives all the lower bounds and dual decay with adjusted
+constants, and the ordinary upper bounds follow from $F_j\le1$.
+The surrounding open circuits persist as well. This proves
+Theorem~\ref{thm:profiles}(2) and completes Theorem~\ref{thm:main}.
+
+\paragraph{The order of limits.}
+At the thermal scale $R=4\lfloor L/400\rfloor$
+the conclusion for free annuli includes
+\begin{equation}\label{eq:iterated}
+ \lim_{B\to\infty}\limsup_{p\uparrow\pc}
+             \mu^0_{D,p,B/w(L)}(f=0)=0 .
+\end{equation}
+Indeed, for fixed large $B$ one may take
+$s=\lceil L/\sqrt B\rceil$ in \eqref{eq:boost} since
+$B w(s)\ge w(L)$. Then $R/h\ge c\sqrt B$ for sufficiently large $L$.
+The growth of the annulus matters. On a fixed free eight-bond cycle
+the probability of a full circuit tends only to $p^8$ as $t\to\infty$,
+since the ordinary marginal tends to independent percolation.
+
+\section{Crossings on the Ising Kertész line}\label{sec:ising}
+
+Take $q=2$ and $1/2<p<\pc$. As discussed in \cite[Section~5]{HK},
+analyticity of the pressure alone does not settle whether ordinary
+bonds percolate at the threshold. We need to rule out a radial
+crossing being common under one boundary condition and rare under
+another. We do this by comparing the cost of pinning a whole set of
+spins at two different values of the field.
+
+\subsection{A boundary comparison uniform in the field}
+
+Let $A$ be a lattice rectangle in a finite box $V$, with $B=\partial V$
+disjoint from $A$. For this argument $V$ may also be rectangular.
+Use $\mu^0_t,\mu^1_t$ for the free law and the law with $B$ wired to
+$g$ in $V$. Let $\lambda^i_t$ be their restrictions to all ordinary
+bonds internal to $A$ and all ghost bonds based in $A$. At zero field
+let $\eta$ denote the probability of an ordinary connection from
+$A$ to $B$ in $V$ when $A\cup B$ is wired together. As always, no
+identification can be used as a step.
+
+\begin{lemma}\label{lem:pin}
+For all $t\ge0$,
+\begin{equation}\label{eq:pin}
+ \lambda^1_t\le (1-\eta)^{-1}\lambda^0_t,\qquad
+ \|\lambda^1_t-\lambda^0_t\|_{\rm TV}\le\eta ,
+\end{equation}
+where total variation is the supremum over events.
+\end{lemma}
+
+\begin{proof}
+Take $t>0$. The likelihood ratio is increasing on the observed
+bits. In fact, changing one observed bit from zero to one multiplies
+the ratio by the wired conditional odds divided by the free conditional
+odds given all the other observations. This quotient is at least one
+by boundary monotonicity.
+
+The maximum likelihood ratio is therefore attained at the all-open observation.
+Color the augmented clusters by independent fair signs, with the
+ghost fixed to plus. Summing over bonds gives the Ising law with
+coupling $-\tfrac12\log(1-p)$ and field $t/2$. Wiring $B$ to the ghost
+amounts to conditioning on $+_B$, the event of all plus spins on $B$.
+Given the spins, bonds between equal signs open independently at their
+specified parameters and the other bonds are closed. Thus the maximum
+ratio is
+\[
+             R(t)=\frac{\Pr_t(+_A\mid +_B)}{\Pr_t(+_A)}
+\]
+in the free spin law. The factors for actually opening the bonds
+cancel.
+
+The Griffiths--Hurst--Sherman inequality \cite{GHS} gives $R(t)\le R(0)$.
+Indeed, add fields $u$ on $A$ and $v$ on $B$, and write $Z_t(u,v)$
+for the spin partition function. For $M>0$,
+\[
+ \log\frac{Z_t(M,M)Z_t(0,0)}{Z_t(M,0)Z_t(0,M)}
+  =\int_0^M\!\int_0^M
+       \sum_{x\in A,\ y\in B}\Cov_{t,u,v}(\sigma_x,\sigma_y)
+          \dd u\,\dd v .
+\]
+At site fields $\mathbf h=t/2+u\ind_A+v\ind_B$ we have
+\[
+ \partial_t\Cov_{t,u,v}(\sigma_x,\sigma_y)
+   =\tfrac12\sum_{w\in V}
+       \partial_{h_x}\partial_{h_y}\partial_{h_w}\log Z(\mathbf h)
+   \le 0
+\]
+by the mixed third-derivative inequality, since $\mathbf h\ge0$.
+The logarithm of the partition function ratio tends to $\log R(t)$ as $M\to\infty$.
+
+At zero field, conditioning on both $+_A$ and $+_B$ gives exactly the
+wired bond law defining $\eta$. Under $+_B$ alone explore the ordinary
+clusters of $B$, including their closed incident cut. If the exploration
+misses $A$, the remaining graph has free boundary, so the conditional
+probability of $+_A$ is at most $\Pr_0(+_A)$. Indeed, given the remaining
+bonds this probability is $2^{-k_A}$, where $k_A$ counts clusters
+meeting $A$. This is increasing in the bonds, and enlarging the free
+graph increases its expectation. Consequently
+\[
+ (1-\eta)\Pr_0(+_A\mid +_B)
+   =\Pr_0(+_A,\ A\not\conn B\mid +_B)\le\Pr_0(+_A).
+\]
+This proves the measure inequality, also at $t=0$ by continuity.
+The overlap of the two laws has mass at least $1-\eta$, proving
+the total variation bound.
+\end{proof}
+
+\paragraph{A limitation for $q>2$.}
+The proof of \eqref{eq:pin} works on any finite graph with disjoint
+sets $A,B$. For every $q>2$ the first inequality in this generality
+already fails on paths. Take the path from $0$ to $n$, with $A=\{0\}$
+and $B=\{n\}$, and put $a=p/(1-p)>0$, $z=e^t>1$. In the free law
+let $W$ be the unnormalized matrix of endpoint labels, with the
+favored label first. Then
+\[
+ W=\begin{pmatrix}z&0\\0&q-1\end{pmatrix}T^n,\qquad
+ T=\begin{pmatrix}(1+a)z&q-1\\ z&a+q-1\end{pmatrix}.
+\]
+Indeed, the site weights are $z,q-1$. A closed edge has weight one,
+and an open edge requires equal labels and has weight $a$ for the
+favored label and $a/(q-1)$ for the other. Summing the labels on a
+component of $b$ sites gives $a^{b-1}(z^b+q-1)$ since it is a tree.
+
+Pinning $n$ amounts to requiring its label to be favored. The ghost
+bond at $0$ opens with probability $1-1/z$ given the favored label
+and never otherwise. Since $W$ is symmetric, the pinned-to-free ratio
+$R_n$ for this event satisfies
+\[
+ R_n-1=\frac{\det W}{(W_{11}+W_{12})^2}
+          \asymp(\lambda_-/\lambda_+)^n ,
+\]
+where $\lambda_+>\lambda_->0$ are the eigenvalues of $T$.
+The comparison uses positivity of the leading eigenvector.
+At zero field the free edges are independent with parameter
+$\rho=a/(a+q)$. Identifying the endpoints favors the all-open path
+by a factor $q$ relative to every other configuration, so
+$\eta=q\rho^n/(1+(q-1)\rho^n)$. At $z=1$ the eigenvalue ratio is
+$\rho$. It increases for $1<z<(a+q-1)/(1+a)$ since
+\[
+ \frac{\tr T}{\sqrt{\det T}}
+    =\frac{(1+a)\sqrt z+(a+q-1)/\sqrt z}{\sqrt{a(a+q)}}
+\]
+decreases there. Thus $R_n>(1-\eta)^{-1}$ for all sufficiently large
+$n$ at any such fixed $z$. For $q=4$, $a=1$, $z=2$ and $n=7$ the
+comparison is $4165775056/4165540681>19532/19531$.
+This obstruction concerns the likelihood bound, leaving open weaker
+ways of controlling boundary effects in the plane.
+
+\paragraph{Boundary effects in a rectangle.}
+Return to $q=2$ and suppose $A$ has short side $r$, bounded aspect ratio and a buffer
+of width $\epsilon r$ in $V$. Uniformly in $1/2<p<\pc$,
+\begin{equation}\label{eq:tv}
+                         \eta\le C e^{-c r/L}.
+\end{equation}
+Here and below constants may depend on the aspect and buffer ratios.
+To see this, use the zero-field test of Section~\ref{sec:small} at
+mesh $N=ML$. If $r/N$ is large, an ordinary path from $A$ to $B$
+passes a site at distance $\lfloor\epsilon r/2\rfloor$ from $A$.
+Round that site to the $N$-grid and follow the path to distance
+$\lfloor\epsilon r/4\rfloor$ from the rounded center. All enlarged
+boxes needed by Section~\ref{sub:path} avoid both pinned sets.
+There are $O((r/N)^2)$ possible starting centers, so the path bound
+yields \eqref{eq:tv}. For $p$ below the range used in
+Section~\ref{sec:small}, compare at zero field with one fixed larger
+subcritical parameter in that range. Its length is fixed and $L\ge1$.
+Bounded $r/N$ is covered by increasing $C$.
+In particular the two limiting laws agree for $p<\pc$ in this
+interval, by taking $A$ to grow around any fixed support.
+For monotone events in $A$ any exterior partition and the full-plane
+law lie between the two extremes in \eqref{eq:pin}.
+
+\subsection{The finite-scale tests at the threshold}\label{sub:thresholdtests}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rsw}]
+Fix $p$ and put $t=\HK(p)$. This field is positive and finite by
+\cite[Theorem~1.1, Corollary~1.2]{HK} and Section~\ref{sub:boundary}. For each
+integer $h\ge4$, in $B_{4h}$ consider the two events
+\[
+ E_h=\{B_h\conn\partial B_{2h}\},\qquad
+ E_h^*=\{\{|x^*|\le h\}\text{ is joined to }\{|x^*|\ge2h\}
+                                \text{ by a dual-open path}\}.
+\]
+Both can be tested inside $B_{2h+2}$. With $\varepsilon=16^{-81}$,
+\[
+                   \mu^1_t(E_h)\ge\varepsilon,\qquad
+                   \mu^0_t(E_h^*)\ge\varepsilon .
+\]
+Otherwise the first strict reverse inequality would persist at a
+slightly larger field by finite-volume continuity. It would bound
+every exterior conditioning from above, and Section~\ref{sub:path}
+would exclude percolation there. The second strict reverse inequality
+would persist at a slightly smaller positive field. The same path
+estimate would then give exponential dual decay and hence ordinary
+percolation by the exterior-boundary argument of Section~\ref{sub:density}.
+Both alternatives contradict the definition of the threshold.
+
+For $h\ge K_0 L$ with $K_0$ fixed sufficiently large, \eqref{eq:pin}
+and \eqref{eq:tv} transfer both lower bounds to the plane with
+$\varepsilon/2$ in place of $\varepsilon$. Each radial path crosses
+one of four side rectangles in the short direction. For $h=2n$ it
+contains a short crossing of a translate or rotation of
+$[-n,n]\times[-kn,kn]$ for any integer $k\ge6$. Indeed, on the
+side of first exit take the last traverse of a strip of width $2n$
+ending at that exit. The transverse span is at most $8n+2$, also
+on the half-shifted dual lattice. A union bound over the four
+sides and symmetry give a short crossing probability of at least
+$\varepsilon/8$ on each lattice.
+
+The full-plane bond law and its dual are invariant under lattice
+symmetries and positively associated. The one-scale theorem of
+Köhler-Schindler and Tassion \cite[Theorem~1]{KS} therefore gives a
+positive lower bound depending only on $k$ for the long crossing of
+the same rectangle on each lattice. For any prescribed aspect bound,
+take $n$ equal to the integer part of a quarter of the short side
+and $k$ large enough to span the long side. Truncating the long
+crossing gives the desired crossing. For the complementary bound choose
+the transverse dual crossing to extend at least half a mesh beyond
+both sides before truncation.
+Increasing the fixed multiple of $L$ if necessary, \eqref{eq:tv}
+transfers these bounds to all buffered boundary conditions.
+
+It remains to handle short sides at most a fixed multiple of $L$.
+For $p$ near $\pc$ we have $t w(L)\le C$ by \eqref{eq:main}.
+Subdivide each crossing into a bounded number of overlapping
+rectangles of scale at most $L$, including transverse crossings of
+the overlaps. They can be taken small enough that each fits with its
+buffer in a square inside the given neighborhood. Conditional on
+the exterior of that square, use zero-field RSW and the lower bound
+of \eqref{eq:transfer} with $s=L$ for either type of crossing.
+FKG joins the crossings of each type. If $p$ stays away from $\pc$,
+$L$ stays bounded and ordinary finite energy suffices, uniformly in
+$t$. It also covers all bounded mesh sizes.
+
+To obtain the arm and point estimates, first consider $n\le 64L$.
+For $p$ near $\pc$, Section~\ref{sub:arm} with $u=n\wedge L$
+applies since $t w(L)$ is bounded. Away from $\pc$ the same estimates
+on these bounded scales follow from finite energy. For $n>64L$ take
+endpoint boxes of radius $\lfloor L/4\rfloor$. The required arms cost
+at most $C\pi(L)^j$ even given the exterior. A connection must also
+avoid every surrounding dual circuit in the annuli about the origin
+with radii $r,2r$, where $r=4^k L$, $k\ge1$, $2r\le n/2$.
+Each such circuit has probability bounded below given the exterior
+of a slightly enlarged annulus, by the crossing bounds and FKG.
+Taking disjoint enlargements gives the upper power by successive
+conditioning.
+
+For the lower bound, at each required endpoint start with an arm to
+$4L$, of probability at least $c\pi(L)$ by Section~\ref{sub:arm}.
+Require circuits at radii $r,2r$ for $r=L,2L,4L,\ldots$ up to the
+first $r\ge2n$. A horizontal crossing of
+$[-5r,5r]\times[-r/2,r/2]$ about the endpoint joins the circuits
+at $r$ and $2r$. For $F_2$ the final crossing about the origin also
+joins the two outermost circuits. Its endpoints lie outside both,
+and the height can be chosen as $[-r/4,r/4]$ so that the crossing
+enters both inner squares. The number of tests is $O(1+\log(n/L))$,
+and each crossing or circuit costs a fixed factor by the bounds just
+proved. FKG gives the claimed lower power. For bounded $L$, one may
+start this construction at $\max(L,8)$ using finite energy. Letting
+$n\to\infty$ in the upper arm bound proves nonpercolation.
+\end{proof}
+
+
+\subsection{Approaching the Ising line from either side}\label{sub:window}
+
+The crossing bounds at the threshold let us use the local response
+estimate on scales larger than $L$. This gives quantitative bounds
+even for fields arbitrarily close to the line.
+
+\begin{corollary}\label{cor:window}
+Let $q=2$, let $p<\pc$ be sufficiently close to $\pc$, and set
+$t_*=\HK(p)$ and $t_\pm=(1\pm\epsilon)t_*$, $0<\epsilon\le1/2$.
+For every $t\in[t_-,t_+]$ the buffered crossing bounds of
+Theorem~\ref{thm:rsw} hold up to short side $L/\epsilon$.
+There are constants $b>1$ and $c,C>0$ such that, for all $n\ge1$,
+\[
+ \mu^i_{p,t_-}(0\conn\partial B_n)
+  +\mu^i_{p,t_+}(x^*\text{ has a dual-open arm to distance }n)
+        \le C\exp(-c\epsilon^b n/L)
+\]
+for either limiting law and any dual vertex $x^*$. Moreover,
+\[
+         c\,\epsilon^C\pi(L)\le\theta^i(p,t_+)
+                          \le C\,\epsilon^c\pi(L).
+\]
+The constants are independent of $p$ and $\epsilon$.
+\end{corollary}
+
+\begin{proof}
+\emph{Persistence of crossings.}
+Take a rectangle of short side $r$ and bounded aspect ratio with its
+prescribed buffer, in a box $V$ of $O(r^2)$ sites. It suffices to
+work with free boundary for the lower crossing bound and the boundary
+pinned to $g$ for the upper bound. For each extreme consider the
+joint law of spins and ordinary bonds. Given the spins, the ordinary
+bond law is independent of $t$. The spin law has density proportional
+to $\exp(t\sum_{x\in V}\sigma_x/2)$ relative to zero field.
+For its log partition function $F$, the same inequality as in
+Lemma~\ref{lem:pin} yields, for $u\ge0$,
+\[
+     4 F''(u)=\Var_u\Big(\sum_{x\in V}\sigma_x\Big)
+         \le \Var^{\rm free}_0\Big(\sum_{x\in V}\sigma_x\Big)
+         \le |V|\chi(p).
+\]
+Indeed, pinning is the limit of adding nonnegative fields, and the
+zero-field free spin correlations are ordinary connection
+probabilities bounded by their plane values. The second moment
+under $t$ of the joint density of $t_*$ relative to $t$ is therefore
+\[
+ \exp\{F(2t_*-t)+F(t)-2F(t_*)\}
+     \le \exp\{C r^2\chi(p)\epsilon^2 t_*^2\}\le C'
+                  \quad (r\le L/\epsilon),
+\]
+using $t_*L\sqrt{\chi(p)}\asymp1$. Cauchy--Schwarz transfers the
+threshold lower bounds for crossings and their complements.
+Boundary comparison gives the assertion for arbitrary partitions.
+
+\emph{Two tests beyond the thermal length.}
+Fix an integer $R\ge L$ divisible by four. Work in $B_{4R}$ with any
+fixed boundary partition. Use the events of Section~\ref{sub:thresholdtests} and the
+two increasing functions
+\[
+     f_-=\ind_{E_R},\qquad f_+=1-\ind_{E_R^*}.
+\]
+Use $f_-$ for $t\in[t_-,t_*]$ and $f_+$ for $t\in[t_*,t_+]$.
+Write $P_t$ for the corresponding expectation on each interval.
+At $t_*$ a surrounding dual circuit prevents $E_R$, and a surrounding
+primal circuit prevents $E_R^*$. By Theorem~\ref{thm:rsw}, FKG and
+monotonicity, $1-P_t\ge c$ on the first interval and $P_t\ge c$
+on the second.
+
+Set $s=\lfloor L/1000\rfloor$, $H=1/w(s)$ and $m=R/s$. We claim
+on both intervals that for some $0<a<1$,
+\begin{equation}\label{eq:window}
+       P_t(1-P_t)\le C m^{-a}\big(H P'_t+m^2 2^{-m/4}\big).
+\end{equation}
+Here are the changes needed in Sections~\ref{sec:volume}--\ref{sec:tree}.
+
+First, $t\asymp t_*\asymp H$ by \eqref{eq:main} and \eqref{eq:sums}.
+Thus we may replace \eqref{eq:range} by $c_0 H\le t\le C_0' H$
+for fixed positive constants. The transfer on boxes of side $O(s)$
+still holds. The probability of a mark in the interior certificate
+stays bounded below since $t w(s)\ge c_0$. In the proof of
+Lemma~\ref{lem:charge} the minimum defining $\kappa$ is now taken on
+$[0,C_0' K]$ with increment $c_0\beta$. All zero-field crossing and
+volume tests in Sections~\ref{sec:volume}--\ref{sec:gain} are local
+to the boxes of radius $27s$, well below $L$.
+
+Second, the two cuts of Section~\ref{sub:cuts} are strictly internal,
+so the outer boundary condition stays fixed. For $f_+$ the same dual
+witness argument applies. For $f_-$ a primal witness cannot cross a
+dual cut or fit inside it. At the marked primal circuit we reroute
+a primal witness along that circuit. If a starting or ending point
+is enclosed, the corresponding geometric target, $B_R$ or
+$B_{4R}\setminus B_{2R-1}$, meets the circuit by connectedness and
+diameter. This proves the same two comparisons. The remaining
+argument through \eqref{eq:charge} and its weighted sum
+\eqref{eq:sum} use no further property of the witness. The boxes
+in the sum fit in $B_{4R}$ by the same distance bounds.
+
+Finally, for $f_+$ explore dual components from a random layer as
+in Section~\ref{sec:tree}. For $f_-$ use an integer layer chosen
+uniformly from $R$ through $2R$ and explore primal components meeting
+it in the closed band. Every radial path has a subpath crossing the
+band. At the first query of a distant block the corresponding arm
+is blocked by a circuit of the opposite type. At all radii in the
+revealment argument these circuits have uniformly positive
+conditional probabilities by Theorem~\ref{thm:rsw} at $t_*$. Primal
+circuits remain at least as likely above $t_*$ and dual circuits
+below $t_*$. We obtain the same bound $C m^{-a}$ on the query
+probabilities. Combining \eqref{eq:variance} and \eqref{eq:sum}
+proves \eqref{eq:window}.
+
+Integrate on each interval of length $\epsilon t_*$. The two
+left sides are bounded below by $cP_{t_-}$ and $c(1-P_{t_+})$,
+respectively. Since $H\asymp t_*$, we obtain
+\[
+       \mu_{t_-}(E_R)+\mu_{t_+}(E_R^*)
+                       \le C\epsilon^{-1}(L/R)^a .
+\]
+Take $b=1/a$ and round $K L\epsilon^{-b}$ up to a multiple $h$ of
+four. For $K$ large the right side is at most $16^{-81}$. Applying
+Section~\ref{sub:path} with $A=4$ gives the asserted exponential
+bounds. In particular the bound $C e^{-cn/h}$ holds for a dual path
+at $t_+$ from \emph{anywhere} in $\{|x^*|\le h\}$ to radius $n$.
+Thus the circuit estimate of Section~\ref{sub:density} still loses
+no factor depending on $h$.
+
+\emph{Density.}
+At $t_+$ the proof of \eqref{eq:theta} gives
+$\theta^i(p,t_+)\ge \tfrac12 F_1(2K'h)$ for a fixed $K'$.
+Bound this arm from below at $t_*$ using Theorem~\ref{thm:rsw}.
+This gives $c\pi(L)\epsilon^C$. For the upper bound take an initial
+arm to $\lfloor L/4\rfloor$ at cost $C\pi(L)$ by
+Section~\ref{sub:arm}. Then use the disjoint dual barriers of
+Section~\ref{sub:thresholdtests} up to radius $L/(10\epsilon)$, where the crossing
+bounds still hold by the first part of the proof. There are at
+least $c\log(1/\epsilon)-C$ barriers. Successive conditioning gives
+the upper bound.
+\end{proof}
+
+\paragraph{Finite checks.}
+For $q\in\{3/2,2,3,4\}$ the companion program tests the three-bond
+comparison of Section~\ref{sub:boundary}. On a six-site ladder it checks the ghost
+sum and derivative identity, a moment bound based on singleton
+cancellation through order eight, the upper-set inequalities for
+the two marginals in \eqref{eq:residual}, and instances of
+\eqref{eq:block}. On three small
+rectangles it enumerates crossing components and tests whether flipping
+a single upper bond preserves the selected primal prefix.
+It also compares spin and bond calculations for \eqref{eq:pin},
+checks the seven-edge example by summing over ordinary bonds, and
+tests the variance comparison and density identity in
+Corollary~\ref{cor:window}.
+These checks concern finite configurations. The conditional law above a stopped
+path, the uniform estimates and the infinite-volume conclusions are
+proved analytically.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\clearpage
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+
+\bibitem{BD}
+V.~Beffara and H.~Duminil-Copin.
+\doi{10.1007/s00440-011-0353-8}{The self-dual point of the
+two-dimensional random-cluster model is critical for $q\ge1$}.
+\emph{Probab. Theory Related Fields} \textbf{153} (2012), nos.~3--4,
+511--542.
+
+\bibitem{BDI}
+V.~Beffara and H.~Duminil-Copin.
+\doi{10.1214/11-AOP689}{Smirnov's fermionic observable away from criticality}.
+\emph{Ann. Probab.} \textbf{40} (2012), no.~6, 2667--2689.
+
+\bibitem{CHI}
+D.~Chelkak, C.~Hongler and K.~Izyurov.
+\doi{10.4007/annals.2015.181.3.5}{Conformal invariance of spin correlations
+in the planar Ising model}.
+\emph{Ann. of Math.} (2) \textbf{181} (2015), no.~3, 1087--1138.
+
+\bibitem{CH}
+H.-B.~Chen, H.~Duminil-Copin, T.~He, F.~Jacopin, D.~Krachun,
+I.~Manolescu and J.~Xia.
+Critical exponents for planar random-cluster model with cluster-weight $q=4$.
+Preprint (2026), \href{https://arxiv.org/abs/2605.30030}{arXiv:2605.30030}.
+
+\bibitem{DG}
+G.~Delfino.
+\doi{10.1016/j.nuclphysb.2009.04.002}{Field theory of Ising percolating clusters}.
+\emph{Nuclear Phys. B} \textbf{818} (2009), no.~3, 196--211.
+
+\bibitem{DM}
+H.~Duminil-Copin and I.~Manolescu.
+\doi{10.1017/fmp.2022.16}{Planar random-cluster model: scaling relations}.
+\emph{Forum Math. Pi} \textbf{10} (2022), e23.
+Numbering follows \href{https://arxiv.org/abs/2011.15090}{arXiv:2011.15090}.
+
+\bibitem{DRT}
+H.~Duminil-Copin, A.~Raoufi and V.~Tassion.
+\doi{10.4007/annals.2019.189.1.2}{Sharp phase transition for the
+random-cluster and Potts models via decision trees}.
+\emph{Ann. of Math.} (2) \textbf{189} (2019), no.~1, 75--99.
+
+\bibitem{DST}
+H.~Duminil-Copin, V.~Sidoravicius and V.~Tassion.
+\doi{10.1007/s00220-016-2759-8}{Continuity of the phase transition for
+planar random-cluster and Potts models with $1\le q\le4$}.
+\emph{Comm. Math. Phys.} \textbf{349} (2017), no.~1, 47--107.
+
+\bibitem{FS}
+S.~Fortunato and H.~Satz.
+\doi{10.1016/S0370-2693(01)00551-2}{Cluster percolation and
+pseudocritical behaviour in spin models}.
+\emph{Phys. Lett. B} \textbf{509} (2001), nos.~1--2, 189--195.
+
+\bibitem{GG}
+B.~Graham and G.~Grimmett.
+\doi{10.1214/10-AAP693}{Sharp thresholds for the random-cluster and Ising models}.
+\emph{Ann. Appl. Probab.} \textbf{21} (2011), no.~1, 240--265.
+
+\bibitem{GHS}
+R.~B.~Griffiths, C.~A.~Hurst and S.~Sherman.
+\doi{10.1063/1.1665211}{Concavity of magnetization of an Ising
+ferromagnet in a positive external field}.
+\emph{J. Math. Phys.} \textbf{11} (1970), no.~3, 790--795.
+
+\bibitem{HK}
+U.~T.~Hansen and F.~R.~Klausen.
+\doi{10.1063/5.0105283}{Strict monotonicity, continuity, and bounds on
+the Kertész line for the random-cluster model on $\Z^d$}.
+\emph{J. Math. Phys.} \textbf{64} (2023), no.~1, 013302.
+
+\bibitem{K}
+J.~Kertész.
+\doi{10.1016/0378-4371(89)90390-7}{Existence of weak singularities
+when going around the liquid-gas critical point}.
+\emph{Physica A} \textbf{161} (1989), no.~1, 58--62.
+
+\bibitem{KS}
+L.~Köhler-Schindler and V.~Tassion.
+\doi{10.1215/00127094-2022-0015}{Crossing probabilities for planar percolation}.
+\emph{Duke Math. J.} \textbf{172} (2023), no.~4, 809--838.
+
+\bibitem{Pei}
+Y.~R.~Pei.
+Exponential decay and mass of the critical
+planar three-state Potts model in a magnetic field.
+Preprint (2026), \preprintdoi{10.5281/zenodo.25583069}.
+
+\bibitem{PT}
+Y.~R.~Pei.
+Six-vertex electric fields on the torus and the two-arm and
+mixing-rate exponents of planar random-cluster models.
+Preprint (2026), \preprintdoi{10.5281/zenodo.25617083}.
+
+\bibitem{RW}
+J.~Ruiz and M.~Wouts.
+\doi{10.1063/1.2924322}{On the Kertész line: Some rigorous bounds}.
+\emph{J. Math. Phys.} \textbf{49} (2008), no.~5, 053303.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng.
+The magnetic correlation length and the
+critical one-arm probability of the four-state Potts model.
+Preprint (2026), \preprintdoi{10.5281/zenodo.25645897}.
+
+\bibitem{WT}
+P.~Wu and Q.~Peng.
+The thermal logarithmic correction in the four-state Potts model.
+Preprint (2026), \preprintdoi{10.5281/zenodo.25648409}.
+
+\bibitem{XL}
+S.~Xu.
+A correlation-scale lower bound for the
+Kertész line in the three-dimensional Ising model.
+Preprint (2026), \preprintdoi{10.5281/zenodo.25646325}.
+
+\bibitem{XM}
+S.~Xu.
+A matching field scale for the Kertész
+line in the three-dimensional Ising model.
+Preprint (2026), \preprintdoi{10.5281/zenodo.25649165}.
+
+\end{thebibliography}
+\end{document}
