@@ -1,0 +1,33 @@
+cff-version: "1.2.0"
+message: "Please cite the paper when using the manuscript, finite checks or Lean 4 companion."
+title: "The Kertész line for the square-lattice random-cluster model with 1 < q ≤ 4"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+version: "1.1.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25667680"
+repository-code: "https://github.com/zxcipo753/kertesz-line-square-lattice-random-cluster"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The Kertész line for the square-lattice random-cluster model with 1 < q ≤ 4"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: qianpeng@student.unimelb.edu.au
+  year: 2026
+  version: "1.1.0"
+  doi: "10.5281/zenodo.25667680"
+  publisher:
+    name: Zenodo
